@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useReducedMotion } from "motion/react";
-import SpotlightDim from "./components/SpotlightDim";
 import SpotlightLabel from "./components/SpotlightLabel";
 import { SPOTLIGHT_FADE_MS } from "./constants/tutorialSpotlight.constants";
 import {
@@ -15,10 +14,8 @@ import type {
   TutorialSpotlightStage,
 } from "./types/tutorialSpotlight.types";
 
-/** First-visit spotlight walkthrough. A dumb state machine driven by the
- *  caller's stage1Complete/stage2Complete booleans - it never listens for
- *  drags or key presses itself, and there is no backdrop click handler or
- *  auto-advance timer anywhere in it. */
+/** First-visit hint. It never covers or blocks the page: completing the drag
+ *  advances it, and any other interaction dismisses it for good. */
 const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
   containerRef,
   stage1TargetRef,
@@ -26,7 +23,6 @@ const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
   stage1,
   stage2,
   stage1Complete,
-  stage2Complete = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const hasStage2 = stage2 !== undefined;
@@ -35,7 +31,7 @@ const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
     storageKey,
     hasStage2,
     stage1Complete,
-    stage2Complete,
+    stage1TargetRef,
   );
 
   const isActiveStage = stage === "stage1" || stage === "stage2";
@@ -95,15 +91,6 @@ const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
 
   return createPortal(
     <>
-      {lastActiveStage === "stage1" && (
-        <SpotlightDim
-          containerRect={containerRect}
-          targetRect={targetRect}
-          isVisible={isEntered}
-          instant={!!prefersReducedMotion}
-        />
-      )}
-
       <SpotlightLabel
         containerRect={containerRect}
         targetRect={targetRect}

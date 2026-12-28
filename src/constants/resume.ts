@@ -22,7 +22,7 @@ export const RESUME_CARD_PLACEMENTS: readonly ResumeCardPlacement[] = [
  *  on the other. */
 export const TUTORIAL_NOTES_STORAGE_KEY = "portfolio:tutorial-notes-seen";
 
-/** The card that stays lit during the (only) stage of the notes walkthrough. */
+/** The card the notes hint points at. */
 export const TUTORIAL_NOTES_STAGE1_CARD_ID = "impact";
 
 export const TUTORIAL_NOTES_STAGE_1 = {

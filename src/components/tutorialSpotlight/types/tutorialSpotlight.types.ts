@@ -9,26 +9,16 @@ export interface TutorialSpotlightStageContent {
 }
 
 export interface TutorialSpotlightProps {
-  /** Element the dim is confined to. */
+  /** Element the stage 2 label is centered in. */
   containerRef: RefObject<HTMLElement | null>;
-  /** Element that stays lit during stage 1. */
+  /** Element the stage 1 label is anchored to. */
   stage1TargetRef: RefObject<HTMLElement | null>;
   storageKey: string;
   stage1: TutorialSpotlightStageContent;
   /** Omit for a single-stage walkthrough - stage1Complete then goes straight
-   *  to dismissed. When present, stage 2 always lights the whole container
-   *  (its target rect is the container's own rect), so no stage2TargetRef
-   *  is needed. */
+   *  to dismissed. */
   stage2?: TutorialSpotlightStageContent;
   stage1Complete: boolean;
-  stage2Complete?: boolean;
-}
-
-export interface SpotlightDimProps {
-  containerRect: DOMRect;
-  targetRect: DOMRect;
-  isVisible: boolean;
-  instant: boolean;
 }
 
 export interface SpotlightLabelProps {

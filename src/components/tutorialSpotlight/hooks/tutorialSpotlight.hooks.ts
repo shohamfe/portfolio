@@ -68,7 +68,7 @@ export const useTutorialSpotlightStage = (
   storageKey: string,
   hasStage2: boolean,
   stage1Complete: boolean,
-  stage2Complete: boolean,
+  stage1TargetRef: RefObject<HTMLElement | null>,
 ): TutorialSpotlightStage => {
   const [stage, setStage] = useState<TutorialSpotlightStage>("checking");
 
@@ -95,10 +95,32 @@ export const useTutorialSpotlightStage = (
   }, [stage, stage1Complete, hasStage2]);
 
   useEffect(() => {
-    if (stage === "stage2" && stage2Complete) {
-      setStage("dismissed");
-    }
-  }, [stage, stage2Complete]);
+    if (stage !== "stage1" && stage !== "stage2") return;
+
+    const dismiss = () => setStage("dismissed");
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const isStartingStage1Drag =
+        stage === "stage1" &&
+        stage1TargetRef.current?.contains(event.target as Node);
+
+      if (!isStartingStage1Drag) dismiss();
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismiss();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("wheel", dismiss, { passive: true });
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("wheel", dismiss);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [stage, stage1TargetRef]);
 
   useEffect(() => {
     if (stage !== "dismissed") return;
