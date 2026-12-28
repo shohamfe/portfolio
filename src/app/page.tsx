@@ -1,6 +1,6 @@
-import HomeCanvas from "@/components/homeCanvas/HomeCanvas";
 import HomeIntro from "@/components/homeIntro/HomeIntro";
 import MobileHome from "@/components/mobileHome/MobileHome";
+import ProjectBoard from "@/components/projectBoard/ProjectBoard";
 import { buildPageGraph } from "@/components/structuredData/helpers/structuredData.helpers";
 import StructuredData from "@/components/structuredData/StructuredData";
 import ViewportSwitch from "@/components/viewportSwitch/ViewportSwitch";
@@ -8,9 +8,9 @@ import { SITE } from "@/constants/site";
 import { buildPageMetadata } from "@/lib/pageMetadata";
 import type { Metadata } from "next";
 import {
-  homeCanvasSlot,
   homeIntroSlot,
   homePageRoot,
+  projectBoardSlot,
 } from "./styles/homePage.variants";
 
 const HOME_PATH = "/";
@@ -38,7 +38,7 @@ const HomePage = () => {
         <main id="home" className={homePageRoot}>
           <HomeIntro className={homeIntroSlot} />
 
-          <HomeCanvas className={homeCanvasSlot} />
+          <ProjectBoard className={projectBoardSlot} />
         </main>
       </ViewportSwitch>
     </>

@@ -22,14 +22,9 @@ export const introContent = "flex flex-col gap-8 pt-8";
 
 export const introRuler = "hidden shrink-0 self-stretch lg:flex py-8";
 
-export const introSection = "flex flex-col gap-2";
-
-export const introSectionWide = "flex flex-col gap-3";
+export const introSection = "flex flex-col gap-3";
 
 export const introHeading =
   "font-display text-h2 font-extrabold text-text-strong";
-
-export const introList =
-  "list-disc pl-5 font-body text-body text-text-muted marker:text-default-400";
 
 export const introParagraph = "font-body text-body text-text-muted";

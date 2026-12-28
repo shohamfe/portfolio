@@ -1,3 +1,4 @@
+import DownloadCvButton from "@/components/resumeHeader/components/DownloadCvButton";
 import SiteNav from "@/components/siteNav/SiteNav";
 import { SITE } from "@/constants/site";
 import {
@@ -25,7 +26,7 @@ const HomeIntroHeader: React.FC = () => {
           {SITE.tagline}
         </p>
 
-        <SiteNav className="mt-2" />
+        <SiteNav className="mt-2" trailing={<DownloadCvButton />} />
       </header>
 
       <hr className={introDivider} />

@@ -17,9 +17,7 @@ import { cn } from "@/lib/cn";
 import DraggableFolder from "./components/DraggableFolder";
 import {
   canvasPanLayer,
-  canvasPanLayerFree,
   canvasViewport,
-  canvasViewportPlain,
 } from "./components/homeCanvas.variants";
 import {
   TUTORIAL_STAGE1_FOLDER_ID,
@@ -36,12 +34,10 @@ const CONTENT_WIDTH =
 const CONTENT_HEIGHT =
   (ROWS - 1) * ROW_STEP + FOLDER_HEIGHT + 2 * CANVAS_MARGIN;
 
-/** Pannable canvas of technology folders */
+/** Pannable canvas of technology folders, shown in the mobile home sheet. */
 const HomeCanvas: React.FC<HomeCanvasProps> = ({
-  className,
   panOrigin,
-  paintDots = true,
-  tutorialEnabled = true,
+  tutorialEnabled,
 }) => {
   const viewportRef = useRef<HTMLDivElement>(null);
   const stage1TargetRef = useRef<HTMLDivElement>(null);
@@ -70,23 +66,17 @@ const HomeCanvas: React.FC<HomeCanvasProps> = ({
     <div
       id="home-canvas"
       ref={viewportRef}
-      className={cn(
-        paintDots ? canvasViewport : canvasViewportPlain,
-        isPanning && "select-none",
-        className,
-      )}
+      className={cn(canvasViewport, isPanning && "select-none")}
     >
       <motion.div
         id="home-canvas-pan-layer"
         data-grabbable
-        className={panOrigin ? canvasPanLayerFree : canvasPanLayer}
+        className={canvasPanLayer}
         style={{
           width: CONTENT_WIDTH,
           height: CONTENT_HEIGHT,
-          left: panOrigin?.x,
-          top: panOrigin?.y,
-          marginLeft: panOrigin ? undefined : -CONTENT_WIDTH / 2,
-          marginTop: panOrigin ? undefined : -CONTENT_HEIGHT / 2,
+          left: panOrigin.x,
+          top: panOrigin.y,
         }}
         drag
         dragListener={false}

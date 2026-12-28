@@ -1,0 +1,78 @@
+"use client";
+
+import { motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRef } from "react";
+import { caseStudyHref } from "@/constants/caseStudyPages";
+import { PROJECT_FOLDER_IMAGE_SIZES } from "../constants/projectBoard.constants";
+import type { ProjectFolderProps } from "../types/projectBoard.types";
+import {
+  folderBody,
+  folderLink,
+  folderMeta,
+  folderPreviewVariants,
+  folderSlot,
+  folderTitle,
+} from "./projectBoard.variants";
+
+const ProjectFolder: React.FC<ProjectFolderProps> = ({
+  project,
+  boundaryRef,
+  folderRef,
+  onDragged,
+}) => {
+  const wasDragged = useRef(false);
+
+  const handleDragStart = () => {
+    wasDragged.current = true;
+    onDragged();
+  };
+
+  const handleClick = (event: React.MouseEvent) => {
+    // The browser fires a click after a drag is released, which would navigate.
+    if (wasDragged.current) event.preventDefault();
+  };
+
+  return (
+    <motion.li
+      ref={folderRef}
+      data-grabbable
+      className={folderSlot}
+      drag
+      dragMomentum={false}
+      dragElastic={0}
+      dragConstraints={boundaryRef}
+      whileDrag={{ zIndex: 50 }}
+      onPointerDown={() => {
+        wasDragged.current = false;
+      }}
+      onDragStart={handleDragStart}
+    >
+      <Link
+        href={caseStudyHref(project.id)}
+        draggable={false}
+        onClick={handleClick}
+        className={folderLink}
+      >
+        <span className={folderPreviewVariants({ color: project.accent })}>
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            sizes={PROJECT_FOLDER_IMAGE_SIZES}
+            draggable={false}
+            className="object-cover"
+          />
+        </span>
+
+        <span className={folderBody}>
+          <span className={folderTitle}>{project.title}</span>
+          <span className={folderMeta}>{project.meta}</span>
+        </span>
+      </Link>
+    </motion.li>
+  );
+};
+
+export default ProjectFolder;
