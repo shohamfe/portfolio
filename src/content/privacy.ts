@@ -47,7 +47,7 @@ export const PRIVACY_CONTENT: ProsePageProps = {
       id: "privacy-storage",
       title: "Storage in your browser",
       paragraphs: [
-        "Two small pieces of state are kept in your browser's local storage: where you dragged the folders on the home canvas, and whether you have already seen the one-time hint that explains the canvas. Both exist so the site behaves the way you left it. Neither is sent to me or to anyone else, and clearing your browser data removes them.",
+        "Two small pieces of state are kept in your browser's local storage: where you dragged the technology folders on the mobile home page, and whether you have already seen the one-time hint that shows that things can be dragged. Both exist so the site behaves the way you left it. Neither is sent to me or to anyone else, and clearing your browser data removes them.",
       ],
     },
     {

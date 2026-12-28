@@ -30,8 +30,8 @@ const ProjectFolder: React.FC<ProjectFolderProps> = ({
   };
 
   const handleClick = (event: React.MouseEvent) => {
-    // The browser fires a click after a drag is released, which would navigate.
-    if (wasDragged.current) event.preventDefault();
+    // Releasing a drag fires a click; a keyboard click has detail 0 and must navigate.
+    if (wasDragged.current && event.detail > 0) event.preventDefault();
   };
 
   return (

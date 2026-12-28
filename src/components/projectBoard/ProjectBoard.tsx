@@ -14,6 +14,7 @@ import type { ProjectBoardProps } from "./types/projectBoard.types";
 /** The home page's draggable project folders, each one a link to its case study. */
 const ProjectBoard: React.FC<ProjectBoardProps> = ({ className }) => {
   const boardRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLUListElement>(null);
   const firstFolderRef = useRef<HTMLLIElement>(null);
   const [hasDragged, setHasDragged] = useState(false);
 
@@ -24,12 +25,12 @@ const ProjectBoard: React.FC<ProjectBoardProps> = ({ className }) => {
       aria-label={HOME_WORK_TITLE}
       className={cn(boardRoot, className)}
     >
-      <ul className={boardGrid}>
+      <ul ref={gridRef} className={boardGrid}>
         {CASE_STUDY_PROJECTS.map((project, index) => (
           <ProjectFolder
             key={project.id}
             project={project}
-            boundaryRef={boardRef}
+            boundaryRef={gridRef}
             folderRef={index === 0 ? firstFolderRef : undefined}
             onDragged={() => setHasDragged(true)}
           />
