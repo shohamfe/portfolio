@@ -1,5 +1,5 @@
 /** Copy for a single project's case study page. The list page's copy lives in
- *  `caseStudy.ts`; this file carries the seven-section spine behind each card. */
+ *  `caseStudy.ts`; this file carries the section spine behind each card. */
 
 import { CASE_STUDY_PROJECTS, type CaseStudyProject } from "./caseStudy";
 
@@ -101,7 +101,7 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
   backLabel: "Selected Work",
   glance: {
     problem:
-      "Annual planning was spread across dozens of views over one catalogue.",
+      "Dozens of interlocking views over one catalogue, where one slow source could stall the whole screen.",
     contribution: "UX research, Figma design and frontend development.",
     keyDecision:
       "Every widget owns its own data, so one slow source never stalls the screen.",
