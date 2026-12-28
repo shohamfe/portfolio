@@ -13,6 +13,7 @@ import {
 } from "@/constants/canvas";
 import { TECH_FOLDERS } from "@/constants/tech";
 import TutorialSpotlight from "@/components/tutorialSpotlight/TutorialSpotlight";
+import { TUTORIAL_STAGE_1, TUTORIAL_STAGE_2 } from "@/content/home";
 import { cn } from "@/lib/cn";
 import DraggableFolder from "./components/DraggableFolder";
 import {
@@ -21,8 +22,6 @@ import {
 } from "./components/homeCanvas.variants";
 import {
   TUTORIAL_STAGE1_FOLDER_ID,
-  TUTORIAL_STAGE_1,
-  TUTORIAL_STAGE_2,
   TUTORIAL_STORAGE_KEY,
 } from "./constants/homeCanvas.constants";
 import { originForIndex, usePersistedOffsets } from "./hooks/homeCanvas.hooks";

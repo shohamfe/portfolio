@@ -4,11 +4,10 @@ import { useRef, useState } from "react";
 import { TUTORIAL_STORAGE_KEY } from "@/components/homeCanvas/constants/homeCanvas.constants";
 import TutorialSpotlight from "@/components/tutorialSpotlight/TutorialSpotlight";
 import { CASE_STUDY_PROJECTS } from "@/content/caseStudy";
-import { HOME_WORK_TITLE } from "@/content/home";
+import { HOME_WORK_TITLE, PROJECT_BOARD_TUTORIAL } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { boardGrid, boardRoot } from "./components/projectBoard.variants";
 import ProjectFolder from "./components/ProjectFolder";
-import { PROJECT_BOARD_TUTORIAL } from "./constants/projectBoard.constants";
 import type { ProjectBoardProps } from "./types/projectBoard.types";
 
 /** The home page's draggable project folders, each one a link to its case study. */

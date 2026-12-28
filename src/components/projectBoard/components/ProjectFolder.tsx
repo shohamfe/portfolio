@@ -36,6 +36,7 @@ const ProjectFolder: React.FC<ProjectFolderProps> = ({
 
   return (
     <motion.li
+      id={project.id}
       ref={folderRef}
       data-grabbable
       className={folderSlot}

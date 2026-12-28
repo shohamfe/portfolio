@@ -31,3 +31,21 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
     ],
   },
 ];
+
+export const PROJECT_BOARD_TUTORIAL = {
+  label: "Drag me around",
+  ariaText:
+    "Project folders can be dragged with a mouse or touch. Each one links to its case study.",
+} as const;
+
+export const TUTORIAL_STAGE_1 = {
+  label: "Drag me around",
+  ariaText:
+    "Tutorial: the React folder can be dragged with a mouse, touch, or arrow keys.",
+} as const;
+
+export const TUTORIAL_STAGE_2 = {
+  label: "The whole canvas drags too",
+  ariaText:
+    "Tutorial: the canvas background can also be dragged to pan the view.",
+} as const;

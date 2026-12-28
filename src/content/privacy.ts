@@ -1,7 +1,7 @@
 import { CONTACT, GA_MEASUREMENT_ID, LINKS } from "@/constants/site";
 import type { ProsePageProps } from "@/components/prosePage/types/prosePage.types";
 
-export const PRIVACY_LAST_UPDATED = "2026-09-16";
+export const PRIVACY_LAST_UPDATED = "2026-12-28";
 
 /** Copy for the Privacy page. Kept out of the components so the text can be
  *  edited without touching JSX. */
@@ -47,7 +47,7 @@ export const PRIVACY_CONTENT: ProsePageProps = {
       id: "privacy-storage",
       title: "Storage in your browser",
       paragraphs: [
-        "Two small pieces of state are kept in your browser's local storage: where you dragged the technology folders on the mobile home page, and whether you have already seen the one-time hint that shows that things can be dragged. Both exist so the site behaves the way you left it. Neither is sent to me or to anyone else, and clearing your browser data removes them.",
+        "Two small pieces of state are kept in your browser's local storage: where you dragged the technology folders on the mobile home page, and whether you have already seen the one-time hints on the home and resume pages. Both exist so the site behaves the way you left it. Neither is sent to me or to anyone else, and clearing your browser data removes them.",
       ],
     },
     {
