@@ -7,15 +7,21 @@ const UPSTREAM_TIMEOUT_MS = 10_000;
 /** Proxies the PDF server-side so it can be streamed same-origin. */
 export const GET = async () => {
   const upstream = await fetch(CV_URL, {
-    next: { revalidate: CACHE_SECONDS },
+    cache: "no-store",
     signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
   }).catch(() => null);
 
-  if (!upstream?.ok || !upstream.body) {
+  // Drive answers quota and warning pages as HTML with a 200.
+  const isHtml = upstream?.headers.get("content-type")?.includes("text/html");
+
+  if (!upstream?.ok || !upstream.body || isHtml) {
     return new NextResponse("Failed to fetch CV", { status: 502 });
   }
 
-  const headers = new Headers({ "Content-Type": "application/pdf" });
+  const headers = new Headers({
+    "Content-Type": "application/pdf",
+    "Cache-Control": `public, s-maxage=${CACHE_SECONDS}`,
+  });
   const contentLength = upstream.headers.get("content-length");
 
   if (contentLength) headers.set("Content-Length", contentLength);
