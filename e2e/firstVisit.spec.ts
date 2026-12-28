@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+
+const PAGES_WITH_HINT = ["/", "/resume"];
+
+const HINT_TEXT = "Drag me around";
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/googletagmanager|google-analytics/, (route) =>
+    route.abort(),
+  );
+});
+
+for (const path of PAGES_WITH_HINT) {
+  test.describe(`first visit to ${path}`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByText(HINT_TEXT, { exact: true })).toBeVisible();
+    });
+
+    test("leaves the navigation clickable", async ({ page }) => {
+      await page.getByRole("link", { name: "Case Study", exact: true }).click();
+
+      await expect(page).toHaveURL(/\/case-study$/);
+    });
+
+    test("dismisses the hint for good on Escape", async ({ page }) => {
+      const hint = page.getByText(HINT_TEXT, { exact: true });
+
+      await page.keyboard.press("Escape");
+      await expect(hint).toBeHidden();
+
+      await page.reload();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(hint).toBeHidden();
+    });
+  });
+}
+
+test("opens a case study image in the gallery", async ({ page }) => {
+  await page.goto("/case-study/procurement-planning-system");
+  await page
+    .getByRole("button", { name: /full size/ })
+    .first()
+    .click();
+
+  await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
+});
