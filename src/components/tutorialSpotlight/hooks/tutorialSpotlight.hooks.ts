@@ -108,7 +108,8 @@ export const useTutorialSpotlightStage = (
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
+      // The canvas cannot be panned by keyboard, so any key ends stage 2.
+      if (event.key === "Escape" || stage === "stage2") dismiss();
     };
 
     document.addEventListener("pointerdown", handlePointerDown);

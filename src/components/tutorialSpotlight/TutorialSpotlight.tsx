@@ -15,7 +15,7 @@ import type {
 } from "./types/tutorialSpotlight.types";
 
 /** First-visit hint. It never covers or blocks the page: completing the drag
- *  advances it, and any other interaction dismisses it for good. */
+ *  advances it, and a press elsewhere, a wheel or Escape dismisses it for good. */
 const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
   containerRef,
   stage1TargetRef,
@@ -44,7 +44,7 @@ const TutorialSpotlight: React.FC<TutorialSpotlightProps> = ({
     if (isActiveStage) setLastActiveStage(stage);
   }, [isActiveStage, stage]);
 
-  // Stage 2 always lights the whole container, so its target is the container itself.
+  // Stage 2 is centered in the container, so its target is the container itself.
   const activeTargetRef =
     lastActiveStage === "stage2" ? containerRef : stage1TargetRef;
 
