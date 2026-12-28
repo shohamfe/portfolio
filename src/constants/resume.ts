@@ -19,9 +19,3 @@ export const TUTORIAL_NOTES_STORAGE_KEY = "portfolio:tutorial-notes-seen";
 
 /** The card the notes hint points at. */
 export const TUTORIAL_NOTES_STAGE1_CARD_ID = "impact";
-
-export const TUTORIAL_NOTES_STAGE_1 = {
-  label: "Drag me around",
-  ariaText:
-    "Tutorial: the Impact note can be dragged with a mouse, touch, or arrow keys.",
-};

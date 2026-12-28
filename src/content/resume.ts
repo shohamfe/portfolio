@@ -213,3 +213,9 @@ export const RESUME_CARDS: readonly ResumeCard[] = [
     body: "AI agents ask Aura Cloud who can do what, and get the same answer as the dashboard.",
   },
 ];
+
+export const TUTORIAL_NOTES_STAGE_1 = {
+  label: "Drag me around",
+  ariaText:
+    "Tutorial: the Impact note can be dragged with a mouse, touch, or arrow keys.",
+} as const;
