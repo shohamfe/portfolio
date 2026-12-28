@@ -11,8 +11,8 @@ import {
 } from "@floating-ui/react";
 import { cn } from "@/lib/cn";
 import { AnimatePresence, motion } from "motion/react";
+import dynamic from "next/dynamic";
 import { PiCaretLeft, PiCaretRight, PiX } from "react-icons/pi";
-import GlassTransitionCanvas from "./components/GlassTransitionCanvas";
 import {
   lightboxArrow,
   lightboxArrowLeft,
@@ -24,6 +24,12 @@ import {
 } from "./components/imageLightbox.variants";
 import { LIGHTBOX_TRANSITION } from "./constants/imageLightbox.constants";
 import type { ImageGalleryModalProps } from "./types/imageLightbox.types";
+
+// Carries three.js, so it only downloads once a gallery is opened.
+const GlassTransitionCanvas = dynamic(
+  () => import("./components/GlassTransitionCanvas"),
+  { ssr: false },
+);
 
 /** One modal shared by every thumbnail on the page - opened at whichever
  *  index a thumbnail was clicked at, then steppable with prev/next without
