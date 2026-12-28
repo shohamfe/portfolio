@@ -10,6 +10,7 @@ import ProjectEvidenceCard from "./ProjectEvidenceCard";
 import ProjectHero from "./ProjectHero";
 import ProjectPager from "./ProjectPager";
 import ProjectProse from "./ProjectProse";
+import ProjectRedesignSection from "./ProjectRedesignSection";
 import ProjectSection from "./ProjectSection";
 import ProjectWindow from "./ProjectWindow";
 import {
@@ -30,6 +31,7 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
   previousProject,
   nextProject,
 }) => {
+  const decisionsIndex = detail.redesign ? 5 : 4;
   const heroAlt = `${project.title} interface`;
 
   const galleryItems = useMemo<GalleryItem[]>(() => {
@@ -55,12 +57,7 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
 
   return (
     <div id="project-content" className="flex w-full flex-col">
-      <ProjectHero
-        project={project}
-        detail={detail}
-        previousProject={previousProject}
-        nextProject={nextProject}
-      />
+      <ProjectHero project={project} detail={detail} />
 
       <div id="project-body-surface" className={bodySurface}>
         <div className={cn(sectionBleed, "pt-5")}>
@@ -84,7 +81,11 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
         <ProjectProse index={2} section={detail.role} />
         <ProjectProse index={3} section={detail.problem} />
 
-        <ProjectSection index={4} title={detail.decisions.title}>
+        {detail.redesign && (
+          <ProjectRedesignSection index={4} redesign={detail.redesign} />
+        )}
+
+        <ProjectSection index={decisionsIndex} title={detail.decisions.title}>
           <div className={decisionList}>
             {detail.decisions.items.map((decision) => (
               <ProjectDecisionCard key={decision.id} decision={decision} />
@@ -92,7 +93,10 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
           </div>
         </ProjectSection>
 
-        <ProjectSection index={5} title={detail.evidence.title}>
+        <ProjectSection
+          index={decisionsIndex + 1}
+          title={detail.evidence.title}
+        >
           <div className={evidenceColumn}>
             <p className={evidenceIntro}>{detail.evidence.intro}</p>
 
@@ -115,11 +119,13 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
           </div>
         </ProjectSection>
 
-        <ProjectProse index={6} section={detail.outcome} />
-        <ProjectProse index={7} section={detail.whatIdChange} />
+        <ProjectProse index={decisionsIndex + 2} section={detail.outcome} />
+        <ProjectProse
+          index={decisionsIndex + 3}
+          section={detail.whatIdChange}
+        />
 
         <ProjectPager
-          variant="card"
           previousProject={previousProject}
           nextProject={nextProject}
         />

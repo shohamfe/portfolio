@@ -1,15 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import Chip from "@/components/chip/Chip";
 import MagicCard from "@/components/magicCard/MagicCard";
 import Magnetic from "@/components/magnetic/Magnetic";
 import TechStack from "@/components/techStack/TechStack";
-import { cn } from "@/lib/cn";
 import {
   projectCardBlurb,
   projectCardBody,
   projectCardHeaderGroup,
-  projectCardImage,
+  projectCardImageVariants,
   projectCardImageSlot,
   projectCardMeta,
   projectCardRole,
@@ -20,40 +18,27 @@ import {
   projectCardTitleRow,
   projectCardVariants,
 } from "./components/projectCard.variants";
+import ProjectLinkChip from "./components/ProjectLinkChip";
 import {
   PROJECT_CARD_GLOW_COLORS,
   PROJECT_CARD_IMAGE_SIZES,
 } from "./constants/projectCard.constants";
-import {
-  getProjectHref,
-  getProjectLinkAriaLabel,
-  getProjectLinkIcon,
-} from "./helpers/projectCard.helpers";
+import { getProjectHref } from "./helpers/projectCard.helpers";
 import type { ProjectCardProps } from "./types/projectCard.types";
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
   project,
   priority = false,
-  className,
+  layout = "stacked",
 }) => {
-  const { title, meta, blurb, role, tech, image, accent, link } = project;
+  const { title, meta, blurb, role, tech, image, accent } = project;
 
   const caseStudyHref = getProjectHref(project.id);
-
-  const linkChip = (
-    <Chip
-      color={accent}
-      variant="bordered"
-      startContent={getProjectLinkIcon(link.label)}
-    >
-      {link.label}
-    </Chip>
-  );
 
   return (
     <MagicCard
       glowColor={PROJECT_CARD_GLOW_COLORS[accent]}
-      className={cn(projectCardVariants({ color: accent }), className)}
+      className={projectCardVariants({ color: accent, layout })}
       gradientSize={620}
     >
       <div className={projectCardImageSlot}>
@@ -61,9 +46,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           src={image}
           alt={`${title} preview`}
           fill
-          sizes={PROJECT_CARD_IMAGE_SIZES}
+          sizes={PROJECT_CARD_IMAGE_SIZES[layout]}
           priority={priority}
-          className={projectCardImage}
+          className={projectCardImageVariants({ layout })}
         />
       </div>
 
@@ -73,21 +58,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
             <div className={projectCardTitleRow}>
               <p className={projectCardTitle}>{title}</p>
 
-              {link.href === "#" ? (
-                <span aria-label={getProjectLinkAriaLabel(link)}>
-                  {linkChip}
-                </span>
-              ) : (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${link.label} for ${title}`}
-                  className="relative z-10"
-                >
-                  {linkChip}
-                </a>
-              )}
+              <ProjectLinkChip project={project} />
             </div>
 
             <p className={projectCardMeta}>{meta}</p>

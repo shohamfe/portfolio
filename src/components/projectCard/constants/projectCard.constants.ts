@@ -1,5 +1,7 @@
-export const PROJECT_CARD_IMAGE_SIZES =
-  "(max-width: 1023px) 100vw, (max-width: 1535px) 55vw, 660px";
+export const PROJECT_CARD_IMAGE_SIZES = {
+  stacked: "(max-width: 1023px) 100vw, 30vw",
+  wide: "55vw",
+} as const;
 
 /** Colour of the cursor glow, per card accent. */
 export const PROJECT_CARD_GLOW_COLORS = {

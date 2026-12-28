@@ -4,9 +4,11 @@ import type { CaseStudyProject } from "@/content/caseStudy";
 import {
   getProject,
   PROJECT_DETAILS,
+  PROJECT_GLANCE_LABELS,
   type ProjectDecision,
   type ProjectDetail,
   type ProjectEvidenceItem,
+  type ProjectGlance,
   type ProjectProseSection,
 } from "@/content/projectDetail";
 import { buildMarkdownDocument } from "@/lib/markdown/documentFrame";
@@ -19,9 +21,6 @@ import {
   linkListItem,
 } from "@/lib/markdown/markdownFormat";
 
-/** The project list uses "#" for a link that does not exist yet. */
-const PLACEHOLDER_HREF = "#";
-
 const DECISIONS_HEADING_LEVEL = 3;
 const OTHER_CASE_STUDIES_HEADING = "Other case studies";
 
@@ -30,10 +29,17 @@ export const projectFactsList = (project: CaseStudyProject): string =>
     definition("Context", project.meta),
     definition("Role", project.role),
     definition("Tech", project.tech.join(", ")),
-    ...(project.link.href === PLACEHOLDER_HREF
-      ? []
-      : [definition("Link", link(project.link.label, project.link.href))]),
+    ...(project.link?.href
+      ? [definition("Link", link(project.link.label, project.link.href))]
+      : []),
   ]);
+
+const glanceList = (glance: ProjectGlance): string =>
+  bulletList(
+    PROJECT_GLANCE_LABELS.map(({ key, label }) =>
+      definition(label, glance[key]),
+    ),
+  );
 
 const proseSection = (section: ProjectProseSection): string =>
   joinBlocks([
@@ -92,10 +98,12 @@ export const buildProjectMarkdown = (slug: string): string | null => {
     blocks: [
       project.blurb,
       projectFactsList(project),
+      glanceList(detail.glance),
       `_${detail.visual.note}_`,
       proseSection(detail.stakes),
       proseSection(detail.role),
       proseSection(detail.problem),
+      detail.redesign ? proseSection(detail.redesign) : null,
       decisionsSection(detail),
       evidenceSection(detail),
       proseSection(detail.outcome),
