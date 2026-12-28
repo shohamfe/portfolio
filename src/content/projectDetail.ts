@@ -71,7 +71,7 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
     emphasis: "lead",
     paragraphs: [
       "Roughly twenty people use this system. What they enter becomes the annual procurement plan for the IDF Ground Forces - what gets bought, what gets repaired, what sits in reserve.",
-      "The user count is not the measure here. The budget behind each line is. And it replaced the legacy platform outright rather than a module at a time, which meant the new system had to carry the whole planning process on its own from the day it went in.",
+      "The user count is not the measure here. The budget behind each line is. And it was built to replace the legacy platform outright rather than a module at a time, which meant it had to carry the whole planning process before the old one could be switched off.",
     ],
   },
   role: {
@@ -168,8 +168,8 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
     title: "Outcome",
     emphasis: "lead",
     paragraphs: [
-      "Delivered as the replacement for the legacy platform, taken from research through to production inside an Agile cycle.",
-      "The MVP was deployed to production, with planners executing the annual procurement cycle in parallel with the legacy system to validate data integrity and workflows under real-world conditions.",
+      "Taken from research through to an MVP in production, inside an Agile cycle.",
+      "Planners run the annual procurement cycle on it in parallel with the legacy system. For a system this critical, the old platform is only shut down once there is enough confidence in the new one.",
     ],
   },
   whatIdChange: {
@@ -295,8 +295,8 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
   backLabel: "Selected Work",
   visual: {
     caption: "Home page - memorial grid",
-    badge: "Live Site",
-    note: "octseven.com is live and public. Shown here are the grid page and a blank creation form - deliberately not an individual memorial page, out of respect for the families whose stories they hold.",
+    badge: "Archived",
+    note: "The site has since been retired. Shown here are the grid page and a blank creation form - deliberately not an individual memorial page, out of respect for the families whose stories they hold.",
     image: "/case-study/octseven/main.png",
     placeholder: "[ hero screenshot - home page, profile grid ]",
   },
@@ -360,7 +360,7 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
   evidence: {
     title: "Evidence",
     intro:
-      "octseven.com is live - what follows is the grid and a blank form instead of a real memorial page, to protect the families and keep their loved ones' memory in their hands, not a case study.",
+      "The original site is no longer online. What follows is the grid and a blank form instead of a real memorial page, to protect the families and keep their loved ones' memory in their hands, not a case study.",
     items: [
       {
         id: "home-grid",
@@ -380,8 +380,8 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
     title: "Outcome",
     emphasis: "lead",
     paragraphs: [
-      "Shipped and live at octseven.com, built and launched by a volunteer team that had never worked together before, on a timeline measured in weeks.",
-      "The platform is feature-frozen now, and will be retired soon - its data merged into another existing platform, a maintenance-cost decision rather than a product one.",
+      "Shipped at octseven.com, built and launched by a volunteer team that had never worked together before, on a timeline measured in weeks.",
+      "The platform has since been retired and its memorial pages merged into another existing platform, a maintenance-cost decision rather than a product one.",
     ],
   },
   whatIdChange: {

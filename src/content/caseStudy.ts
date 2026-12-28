@@ -73,7 +73,11 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["Next.js", "Redux", "MUI"],
     image: "/case-study/octseven.png",
     accent: "pink",
-    link: { label: "Visit Site", href: "https://www.octseven.com" },
+    link: {
+      label: "Archived",
+      href: "#",
+      unavailableReason: "the site was retired and its pages moved",
+    },
   },
   {
     id: "aura-cloud",
