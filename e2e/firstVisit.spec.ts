@@ -49,6 +49,7 @@ test("still shows the image when the canvas chunk fails to load", async ({
     .click();
 
   await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
+  await expect(page.getByRole("dialog").locator("canvas")).toHaveCount(0);
 });
 
 test("opens a case study image in the gallery", async ({ page }) => {
