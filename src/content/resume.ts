@@ -94,7 +94,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         subtitle: "Academic Project",
         bullets: [
           "Owned the product design, front end, API server and MCP server (React, TypeScript, Node.js) of a developer tool that surfaces AWS permission mismatches, in a team of three.",
-          "Designed the system's core data/status model: a single-source-of-truth resolver distinguishing code bugs from cloud environment/permission errors across a microservices backend (crawlers, Redis cache, API server) and the dashboard.",
+          "Built the API server's guard rails: verdicts older than 60 seconds show as stale, and MongoDB transactions stop concurrent changes from leaving a company without a manager.",
           "Built an MCP server exposing system data as tools, enabling LLM-based AI agents to query it autonomously.",
         ],
       },
