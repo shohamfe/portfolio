@@ -311,8 +311,8 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
   role: {
     title: "My Role",
     paragraphs: [
-      "Part of a fully volunteer team from the project's first day to its last, alongside a rotating cast of other developers, plus product, UX/UI, UX writing, QA and DevOps - some there for the duration, some for a stretch. Nobody on the team had worked together before, and we were spread across time zones and technical backgrounds.",
-      "I built most of what a visitor actually touches: the home page's profile grid and filtering, the create-profile form, the add-story form, and the profile page itself. Next.js was already chosen before I joined, for its SEO benefit on a public memorial site.",
+      "Part of a fully volunteer team from almost the very beginning to the end, alongside a rotating cast of other developers, plus product, UX/UI, UX writing, QA and DevOps - some there for the duration, some for a stretch. Nobody on the team had worked together before, and we were spread across time zones and technical backgrounds.",
+      "I built most of what a visitor actually touches: the home page's profile grid and filtering, the create-profile form, the add-story form, and the profile page itself. The team moved to Next.js after I joined, for its SEO benefit on a public memorial site - not my idea, but the base everything I built sat on.",
     ],
   },
   problem: {
@@ -413,7 +413,7 @@ const AURA_CLOUD_DETAIL: ProjectDetail = {
   role: {
     title: "My Role",
     paragraphs: [
-      "A team of three, and I covered the most ground across it: UX/UI, the frontend, the API server, and part of the MCP server - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
+      "A team of three, and I covered the most ground across it: product design, the frontend, the API server, and the MCP server - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
       "My teammates owned the rest: managing our AWS test environment, the crawlers that pull live data from AWS into Redis, and the logic service that reads Redis and writes verdicts back to MongoDB.",
     ],
   },

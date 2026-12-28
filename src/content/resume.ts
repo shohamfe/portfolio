@@ -102,7 +102,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         title: "OctSeven.com - October 7 Memorial Site",
         subtitle: "Volunteer Project",
         bullets: [
-          "Core front-end developer from two weeks after October 7 through post-launch development of a public memorial site where families create and share memorial pages for their loved ones.",
+          "Core front-end developer from two weeks after October 7 through post-launch development of a public memorial site where families created and shared memorial pages for their loved ones.",
           "Developed the home page, main layout, and the user and memorial creation forms, writing the largest share of front-end code (React, Redux, MUI, Uppy, JWT, i18next, RTL and multilingual support).",
         ],
       },
