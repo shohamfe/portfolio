@@ -52,7 +52,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       },
       {
         id: "nando-frontend",
-        year: "2022",
+        year: "2022 2023",
         title: "Front-End Developer & UX/UI Designer",
         subtitle: "Nando",
         bullets: [
@@ -62,7 +62,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       },
       {
         id: "nando-integration",
-        year: "2020",
+        year: "2020 2023",
         title: "Head of Integration & Training Manager",
         subtitle: "Nando",
         bullets: [
