@@ -14,7 +14,7 @@ import { RESUME_DESCRIPTION } from "@/lib/pageMetadata";
 const RESUME_HREF = "/resume";
 const CONTACT_HEADING = "Contact";
 const CV_HEADING = "Download the CV";
-const STRENGTHS_HEADING = "What I optimise for";
+const HIGHLIGHTS_HEADING = "Highlights";
 
 /** The "Present" placeholder cycles through joke company names in the UI. Only
  *  the first reads as a statement of availability, so that is the one an agent
@@ -61,9 +61,9 @@ const cvSection = (): string =>
     `${link("Download the CV as PDF", CV_API_PATH)} - served from this domain.`,
   ]);
 
-const strengthsSection = (): string =>
+const highlightsSection = (): string =>
   joinBlocks([
-    heading(2, STRENGTHS_HEADING),
+    heading(2, HIGHLIGHTS_HEADING),
     bulletList(
       RESUME_CARDS.map((card) =>
         definition(`${card.chip} - ${card.title}`, card.body),
@@ -81,6 +81,6 @@ export const buildResumeMarkdown = (): string =>
       contactSection(),
       cvSection(),
       ...RESUME_SECTIONS.map(sectionBlock),
-      strengthsSection(),
+      highlightsSection(),
     ],
   });

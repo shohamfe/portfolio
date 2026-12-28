@@ -35,26 +35,6 @@ export interface ResumeCard {
 
 export const RESUME_SECTIONS: readonly ResumeSection[] = [
   {
-    id: "reserved",
-    title: "Reserved",
-    entries: [
-      {
-        id: "next",
-        year: "2026",
-        title: "Present",
-        // Last 2 are placeholders - swap for whatever reads best.
-        subtitleWords: [
-          "Reserved",
-          "Your Company's name",
-          "This Company",
-          "Insert Company Here",
-          "TBD, Inc.",
-        ],
-        bullets: [],
-      },
-    ],
-  },
-  {
     id: "experience",
     title: "Professional Experience",
     entries: [
@@ -113,7 +93,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         href: "https://github.com/giladyavneh/AuraCloud",
         subtitle: "Academic Project",
         bullets: [
-          "Architected and led full-stack development (React, TypeScript, Node.js) of Aura Cloud, a SaaS developer tool for AWS observability that maps resource connectivity and surfaces permission mismatches, cutting DevOps investigation time.",
+          "Owned the product design, front end, API server and MCP server (React, TypeScript, Node.js) of a developer tool that surfaces AWS permission mismatches, in a team of three.",
           "Designed the system's core data/status model: a single-source-of-truth resolver distinguishing code bugs from cloud environment/permission errors across a microservices backend (crawlers, Redis cache, API server) and the dashboard.",
           "Built an MCP server exposing system data as tools, enabling LLM-based AI agents to query it autonomously.",
         ],
@@ -123,6 +103,44 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         year: "2016 2017",
         title: "Service Year (שנת שירות)",
         subtitle: "The Hebrew Scouts Movement in Israel",
+        bullets: [],
+      },
+    ],
+  },
+  {
+    id: "skills",
+    title: "Skills & Languages",
+    entries: [
+      {
+        id: "skills-front-end",
+        title: "Front end",
+        subtitle:
+          "React, TypeScript, Next.js, TanStack Query, Redux, React Hook Form, Tailwind CSS, MUI, Vitest",
+        bullets: [],
+      },
+      {
+        id: "skills-back-end",
+        title: "Back end & cloud",
+        subtitle:
+          "Node.js, REST APIs, microservices, MongoDB, Redis, MySQL, AWS, Docker, CI/CD",
+        bullets: [],
+      },
+      {
+        id: "skills-product",
+        title: "Product & design",
+        subtitle: "Product discovery, UX/UI design, design systems, Figma",
+        bullets: [],
+      },
+      {
+        id: "skills-ai",
+        title: "AI & developer tools",
+        subtitle: "Claude Code, MCP, AI agents, agentic workflows, Git",
+        bullets: [],
+      },
+      {
+        id: "languages",
+        title: "Languages",
+        subtitle: "Hebrew (native), English (fluent)",
         bullets: [],
       },
     ],
@@ -150,6 +168,26 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       },
     ],
   },
+  {
+    id: "reserved",
+    title: "Reserved",
+    entries: [
+      {
+        id: "next",
+        year: "2026",
+        title: "Present",
+        // Last 2 are placeholders - swap for whatever reads best.
+        subtitleWords: [
+          "Reserved",
+          "Your Company's name",
+          "This Company",
+          "Insert Company Here",
+          "TBD, Inc.",
+        ],
+        bullets: [],
+      },
+    ],
+  },
 ];
 
 export const RESUME_CARDS: readonly ResumeCard[] = [
@@ -157,56 +195,21 @@ export const RESUME_CARDS: readonly ResumeCard[] = [
     id: "impact",
     chip: "Impact",
     color: "blue",
-    title: "Purpose-Driven",
-    body: "Building digital platforms that matter, connecting people and driving real-world outcomes.",
-  },
-  {
-    id: "scale",
-    chip: "Scale",
-    color: "purple",
-    title: "Enterprise Grade",
-    body: "Architecting robust, mission-critical systems designed to handle high volumes of complex data.",
+    title: "36 columns, one Gantt",
+    body: "Planners type a value once and mark its months, instead of repeating it in every column.",
   },
   {
     id: "real-time",
     chip: "Real time",
     color: "pink",
-    title: "Live Data Streams",
-    body: "Engineering seamless data flows for immediate situational awareness and fast decision-making.",
+    title: "One live picture",
+    body: "Guards and command rooms act on the same drone video, map and telemetry.",
   },
   {
-    id: "methodology",
-    chip: "Methodology",
+    id: "ai-tools",
+    chip: "AI tools",
     color: "yellow",
-    title: "AI-Assisted Dev",
-    body: "Integrating agentic workflows and AI tools to accelerate the engineering lifecycle from concept to deployment.",
-  },
-  {
-    id: "data",
-    chip: "Data",
-    color: "green",
-    title: "End-to-End",
-    body: "Bridging complex database schemas with intuitive interfaces to deliver complete product experiences.",
-  },
-  {
-    id: "architecture",
-    chip: "Architecture",
-    color: "yellow",
-    title: "System Design",
-    body: "Designing modular, scalable foundations that grow seamlessly with evolving business requirements.",
-  },
-  {
-    id: "performance",
-    chip: "Performance",
-    color: "purple",
-    title: "Heavy Data Handling",
-    body: "Optimising memory management and caching to keep massive datasets feeling instantly responsive.",
-  },
-  {
-    id: "execution",
-    chip: "Execution",
-    color: "blue",
-    title: "Agile Delivery",
-    body: "Moving rapidly and independently from initial concepts straight through to production environments.",
+    title: "AWS access, over MCP",
+    body: "AI agents ask Aura Cloud who can do what, and get the same answer as the dashboard.",
   },
 ];

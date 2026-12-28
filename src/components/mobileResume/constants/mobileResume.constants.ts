@@ -1,4 +1,4 @@
-export const COLUMNS = 4;
+export const COLUMNS = 2;
 export const STEP_X = 180;
 export const STEP_Y = 210;
 
