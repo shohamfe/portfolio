@@ -98,7 +98,7 @@ test("closes the gallery on a click beside the image but not on it", async ({
   await expect(dialog).toBeHidden();
 });
 
-for (const mediaFile of ["main.png", "dashboard.mp4"]) {
+for (const mediaFile of ["main.png", "dashboard.png"]) {
   test(`opens ${mediaFile} without fetching it again`, async ({ page }) => {
     await page.goto("/case-study/procurement-planning-system", {
       waitUntil: "networkidle",

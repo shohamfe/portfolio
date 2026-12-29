@@ -34,14 +34,11 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
 
   const galleryItems = useMemo<GalleryItem[]>(() => {
     const hero = detail.visual.image
-      ? [{ src: detail.visual.image, alt: heroAlt, type: "image" as const }]
+      ? [{ src: detail.visual.image, alt: heroAlt }]
       : [];
     const evidence = detail.evidence.items.flatMap((item): GalleryItem[] => {
-      if (item.video)
-        return [{ src: item.video, alt: item.caption, type: "video" }];
-      if (item.image)
-        return [{ src: item.image, alt: item.caption, type: "image" }];
-      return [];
+      if (!item.image) return [];
+      return [{ src: item.image, alt: item.caption, videoSrc: item.video }];
     });
 
     return [...hero, ...evidence];
@@ -103,9 +100,9 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
                   item={item}
                   gallery={gallery}
                   galleryIndex={
-                    item.image || item.video
+                    item.image
                       ? galleryItems.findIndex(
-                          (g) => g.src === (item.image ?? item.video),
+                          (galleryItem) => galleryItem.src === item.image,
                         )
                       : undefined
                   }
