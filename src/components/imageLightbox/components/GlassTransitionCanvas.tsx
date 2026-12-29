@@ -14,27 +14,21 @@ import {
   GLASS_VERTEX_SHADER,
 } from "../constants/glassShader";
 import { isOutsideContainedMedia } from "../helpers/imageLightbox.helpers";
+import { loadGalleryImage } from "../helpers/loadGalleryImage";
 import type { LightboxMediaProps } from "../types/imageLightbox.types";
 
-const loadImageTexture = (
-  loader: THREE.TextureLoader,
-  src: string,
-): Promise<THREE.Texture> =>
-  new Promise((resolve, reject) => {
-    loader.load(
-      src,
-      (texture) => {
-        texture.minFilter = texture.magFilter = THREE.LinearFilter;
-        texture.userData.size = new THREE.Vector2(
-          texture.image.width,
-          texture.image.height,
-        );
-        resolve(texture);
-      },
-      undefined,
-      reject,
-    );
-  });
+const loadImageTexture = async (src: string): Promise<THREE.Texture> => {
+  const image = await loadGalleryImage(src);
+  const texture = new THREE.Texture(image);
+  texture.minFilter = texture.magFilter = THREE.LinearFilter;
+  texture.userData.size = new THREE.Vector2(
+    image.naturalWidth,
+    image.naturalHeight,
+  );
+  texture.needsUpdate = true;
+
+  return texture;
+};
 
 const loadVideoTexture = (src: string): Promise<THREE.Texture> =>
   new Promise((resolve, reject) => {
@@ -72,7 +66,6 @@ BLANK_TEXTURE.needsUpdate = true;
 
 interface SceneRefs {
   material: THREE.ShaderMaterial;
-  loader: THREE.TextureLoader;
   currentSrc: string | null;
   /** The texture currently promoted to uTexture1 - disposed once a
    *  transition replaces it, so GPU memory doesn't grow with every image
@@ -139,7 +132,6 @@ const GlassTransitionCanvas: React.FC<LightboxMediaProps> = ({
 
     sceneRef.current = {
       material,
-      loader: new THREE.TextureLoader(),
       currentSrc: null,
       currentTexture: null,
       stopTween: null,
@@ -200,10 +192,10 @@ const GlassTransitionCanvas: React.FC<LightboxMediaProps> = ({
     if (!scene || scene.currentSrc === src) return;
 
     let isCancelled = false;
-    const { material, loader } = scene;
+    const { material } = scene;
 
     const texturePromise =
-      type === "video" ? loadVideoTexture(src) : loadImageTexture(loader, src);
+      type === "video" ? loadVideoTexture(src) : loadImageTexture(src);
 
     texturePromise.then((texture) => {
       if (isCancelled || !sceneRef.current) {
