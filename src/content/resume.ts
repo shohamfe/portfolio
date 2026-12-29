@@ -35,6 +35,26 @@ export interface ResumeCard {
 
 export const RESUME_SECTIONS: readonly ResumeSection[] = [
   {
+    id: "reserved",
+    title: "Reserved",
+    entries: [
+      {
+        id: "next",
+        year: "2026",
+        title: "Present",
+        // Last 2 are placeholders - swap for whatever reads best.
+        subtitleWords: [
+          "Reserved",
+          "Your Company's name",
+          "This Company",
+          "Insert Company Here",
+          "TBD, Inc.",
+        ],
+        bullets: [],
+      },
+    ],
+  },
+  {
     id: "experience",
     title: "Professional Experience",
     entries: [
@@ -166,26 +186,6 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
           "Commanded a drone team for visual intelligence collection.",
           "Awarded a certificate for operational success.",
         ],
-      },
-    ],
-  },
-  {
-    id: "reserved",
-    title: "Reserved",
-    entries: [
-      {
-        id: "next",
-        year: "2026",
-        title: "Present",
-        // Last 2 are placeholders - swap for whatever reads best.
-        subtitleWords: [
-          "Reserved",
-          "Your Company's name",
-          "This Company",
-          "Insert Company Here",
-          "TBD, Inc.",
-        ],
-        bullets: [],
       },
     ],
   },
