@@ -21,7 +21,12 @@ export const useSheetDrag = () => {
   const coverage = useMotionValue(0);
   const collapsed = useRef(0);
   const total = useRef(0);
-  const gesture = useRef({ pointerY: 0, startY: 0, active: false });
+  const gesture = useRef({
+    pointerY: 0,
+    startY: 0,
+    active: false,
+    moved: false,
+  });
   const [isExpanded, setIsExpanded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [hasSettled, setHasSettled] = useState(false);
@@ -62,6 +67,7 @@ export const useSheetDrag = () => {
       pointerY: event.clientY,
       startY: y.get(),
       active: true,
+      moved: false,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
     setIsDragging(true);
@@ -88,9 +94,11 @@ export const useSheetDrag = () => {
     gesture.current.active = false;
     setIsDragging(false);
 
-    // Let the handle's own click toggle instead when nothing really moved.
+    // Let the click toggle instead when nothing really moved.
     const travel = event.clientY - gesture.current.pointerY;
     if (Math.abs(travel) < TAP_SLOP) return;
+
+    gesture.current.moved = true;
 
     if (Math.abs(travel) > INTENT_TRAVEL) {
       settle(travel < 0);
@@ -100,7 +108,14 @@ export const useSheetDrag = () => {
     settle(y.get() < collapsed.current / 2);
   };
 
-  const toggle = () => settle(!isExpanded);
+  const collapse = () => settle(false);
+
+  const handleGripClick = (event: React.MouseEvent) => {
+    // Releasing a drag fires a click; a keyboard click has detail 0 and must toggle.
+    if (gesture.current.moved && event.detail > 0) return;
+
+    settle(!isExpanded);
+  };
 
   return {
     ref,
@@ -108,7 +123,8 @@ export const useSheetDrag = () => {
     coverage,
     isExpanded,
     isSliding: hasSettled && !isDragging,
-    toggle,
+    collapse,
+    handleGripClick,
     onPointerDown,
     onPointerMove,
     onPointerUp,
