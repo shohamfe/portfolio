@@ -75,7 +75,8 @@ Decisions worth stating plainly:
   scrolling, and Page Up/Down all still work.
 - **Dimmed resume sections keep AA contrast.** Text that is out of focus is still text someone
   might be reading.
-- Draggable elements are keyboard-operable or explicitly marked decorative.
+- Draggable notes and technology folders also move with the arrow keys. Project folders are
+  links: the keyboard opens them, and dragging only changes the layout.
 
 ## Project structure
 

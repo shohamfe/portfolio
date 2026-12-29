@@ -12,15 +12,3 @@ export const TUTORIAL_STORAGE_KEY = "portfolio:tutorial-canvas-seen";
 
 /** The folder the stage 1 hint points at. */
 export const TUTORIAL_STAGE1_FOLDER_ID = "react";
-
-export const TUTORIAL_STAGE_1 = {
-  label: "Drag me around",
-  ariaText:
-    "Tutorial: the React folder can be dragged with a mouse, touch, or arrow keys.",
-};
-
-export const TUTORIAL_STAGE_2 = {
-  label: "The whole canvas drags too",
-  ariaText:
-    "Tutorial: the canvas background can also be dragged to pan the view.",
-};

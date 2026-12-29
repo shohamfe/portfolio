@@ -288,3 +288,5 @@ export const TECH_FOLDERS: readonly TechFolder[] = [
     ],
   },
 ];
+
+export const TECH_SUMMARY = `${TECH_FOLDERS.map((folder) => folder.label).join(", ")}.`;

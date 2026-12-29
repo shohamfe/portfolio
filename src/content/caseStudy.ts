@@ -54,7 +54,7 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
   {
     id: "live-drone-patrol-console",
     title: "Live Drone Patrol Console",
-    meta: "Nando · 2022-2024",
+    meta: "Nando · 2022-2023",
     blurb:
       "Put the responding guard and the command room on the same live picture, from anywhere in the world.",
     role: "Front-End Developer & UX/UI Designer",
