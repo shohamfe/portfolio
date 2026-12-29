@@ -98,20 +98,25 @@ test("closes the gallery on a click beside the image but not on it", async ({
   await expect(dialog).toBeHidden();
 });
 
-test("opens the gallery without fetching the image again", async ({ page }) => {
-  await page.goto("/case-study/procurement-planning-system", {
-    waitUntil: "networkidle",
-  });
-  const requestsAfterOpen: string[] = [];
-  page.on("request", (request) => requestsAfterOpen.push(request.url()));
-  await page
-    .getByRole("button", { name: /full size/ })
-    .first()
-    .click();
+for (const mediaFile of ["main.png", "dashboard.mp4"]) {
+  test(`opens ${mediaFile} without fetching it again`, async ({ page }) => {
+    await page.goto("/case-study/procurement-planning-system", {
+      waitUntil: "networkidle",
+    });
+    const requestsAfterOpen: string[] = [];
+    page.on("request", (request) => requestsAfterOpen.push(request.url()));
+    const buttonIndex = mediaFile === "main.png" ? 0 : 1;
+    await page
+      .getByRole("button", { name: /full size/ })
+      .nth(buttonIndex)
+      .click();
 
-  await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
-  const heroRequests = requestsAfterOpen.filter(
-    (url) => url.includes("main.png") || url.endsWith(".js"),
-  );
-  expect(heroRequests).toEqual([]);
-});
+    await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
+    const repeatedRequests = requestsAfterOpen.filter(
+      (url) =>
+        url.startsWith("http") &&
+        (url.includes(mediaFile) || url.endsWith(".js")),
+    );
+    expect(repeatedRequests).toEqual([]);
+  });
+}
