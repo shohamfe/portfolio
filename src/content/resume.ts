@@ -72,7 +72,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       },
       {
         id: "nando-frontend",
-        year: "2022",
+        year: "2022 2023",
         title: "Front-End Developer & UX/UI Designer",
         subtitle: "Nando",
         bullets: [
@@ -82,7 +82,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       },
       {
         id: "nando-integration",
-        year: "2020",
+        year: "2020 2023",
         title: "Head of Integration & Training Manager",
         subtitle: "Nando",
         bullets: [
@@ -113,9 +113,9 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         href: "https://github.com/giladyavneh/AuraCloud",
         subtitle: "Academic Project",
         bullets: [
-          "Architected and led full-stack development (React, TypeScript, Node.js) of Aura Cloud, a SaaS developer tool for AWS observability that maps resource connectivity and surfaces permission mismatches, cutting DevOps investigation time.",
-          "Designed the system's core data/status model: a single-source-of-truth resolver distinguishing code bugs from cloud environment/permission errors across a microservices backend (crawlers, Redis cache, API server) and the dashboard.",
+          "Owned the MCP server, API server, product design and front end (React, TypeScript, Node.js) of a developer tool that surfaces AWS permission mismatches, in a team of three.",
           "Built an MCP server exposing system data as tools, enabling LLM-based AI agents to query it autonomously.",
+          "Built the API server's guard rails: verdicts older than 60 seconds show as stale, and MongoDB transactions stop concurrent changes from leaving a company without a manager.",
         ],
       },
       {
@@ -123,6 +123,45 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         year: "2016 2017",
         title: "Service Year (שנת שירות)",
         subtitle: "The Hebrew Scouts Movement in Israel",
+        bullets: [],
+      },
+    ],
+  },
+  {
+    id: "skills",
+    title: "Skills & Languages",
+    entries: [
+      {
+        id: "skills-front-end",
+        title: "Front end",
+        subtitle:
+          "React, TypeScript, JavaScript, HTML, CSS, Next.js, TanStack Query, Redux, React Router, React Hook Form, Tailwind CSS, MUI, Leaflet, Vite, Vitest",
+        bullets: [],
+      },
+      {
+        id: "skills-back-end",
+        title: "Back end & cloud",
+        subtitle:
+          "Node.js, REST APIs, microservices, MongoDB, Redis, MySQL, AWS, Docker, CI/CD",
+        bullets: [],
+      },
+      {
+        id: "skills-product",
+        title: "Product & design",
+        subtitle:
+          "Product discovery, UX/UI design, design systems, Figma, Photoshop, Illustrator",
+        bullets: [],
+      },
+      {
+        id: "skills-ai",
+        title: "AI & developer tools",
+        subtitle: "Claude Code, MCP, AI agents, agentic workflows, Git",
+        bullets: [],
+      },
+      {
+        id: "languages",
+        title: "Languages",
+        subtitle: "Hebrew (native), English (fluent)",
         bullets: [],
       },
     ],
@@ -157,56 +196,27 @@ export const RESUME_CARDS: readonly ResumeCard[] = [
     id: "impact",
     chip: "Impact",
     color: "blue",
-    title: "Purpose-Driven",
-    body: "Building digital platforms that matter, connecting people and driving real-world outcomes.",
-  },
-  {
-    id: "scale",
-    chip: "Scale",
-    color: "purple",
-    title: "Enterprise Grade",
-    body: "Architecting robust, mission-critical systems designed to handle high volumes of complex data.",
+    title: "36 columns, one Gantt",
+    body: "Planners type a value once and mark its months, instead of repeating it in every column.",
   },
   {
     id: "real-time",
     chip: "Real time",
     color: "pink",
-    title: "Live Data Streams",
-    body: "Engineering seamless data flows for immediate situational awareness and fast decision-making.",
+    title: "One live picture",
+    body: "Guards and command rooms act on the same drone video, map and telemetry.",
   },
   {
-    id: "methodology",
-    chip: "Methodology",
+    id: "ai-tools",
+    chip: "AI tools",
     color: "yellow",
-    title: "AI-Assisted Dev",
-    body: "Integrating agentic workflows and AI tools to accelerate the engineering lifecycle from concept to deployment.",
-  },
-  {
-    id: "data",
-    chip: "Data",
-    color: "green",
-    title: "End-to-End",
-    body: "Bridging complex database schemas with intuitive interfaces to deliver complete product experiences.",
-  },
-  {
-    id: "architecture",
-    chip: "Architecture",
-    color: "yellow",
-    title: "System Design",
-    body: "Designing modular, scalable foundations that grow seamlessly with evolving business requirements.",
-  },
-  {
-    id: "performance",
-    chip: "Performance",
-    color: "purple",
-    title: "Heavy Data Handling",
-    body: "Optimising memory management and caching to keep massive datasets feeling instantly responsive.",
-  },
-  {
-    id: "execution",
-    chip: "Execution",
-    color: "blue",
-    title: "Agile Delivery",
-    body: "Moving rapidly and independently from initial concepts straight through to production environments.",
+    title: "AWS access, over MCP",
+    body: "AI agents ask Aura Cloud who can do what, and get the same answer as the dashboard.",
   },
 ];
+
+export const TUTORIAL_NOTES_STAGE_1 = {
+  label: "Drag me around",
+  ariaText:
+    "Tutorial: the Impact note can be dragged with a mouse, touch, or arrow keys.",
+} as const;

@@ -8,10 +8,9 @@ import { DRAG_ELASTIC } from "@/constants/canvas";
 import {
   RESUME_CARD_PLACEMENTS,
   TUTORIAL_NOTES_STAGE1_CARD_ID,
-  TUTORIAL_NOTES_STAGE_1,
   TUTORIAL_NOTES_STORAGE_KEY,
 } from "@/constants/resume";
-import { RESUME_CARDS } from "@/content/resume";
+import { RESUME_CARDS, TUTORIAL_NOTES_STAGE_1 } from "@/content/resume";
 import {
   COLUMNS,
   MARGIN,
