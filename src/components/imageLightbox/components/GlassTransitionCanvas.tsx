@@ -14,7 +14,10 @@ import {
   GLASS_VERTEX_SHADER,
 } from "../constants/glassShader";
 import { isOutsideContainedMedia } from "../helpers/imageLightbox.helpers";
-import { loadGalleryImage } from "../helpers/loadGalleryImage";
+import {
+  loadGalleryImage,
+  loadGalleryVideoUrl,
+} from "../helpers/loadGalleryMedia";
 import type { LightboxMediaProps } from "../types/imageLightbox.types";
 
 const loadImageTexture = async (src: string): Promise<THREE.Texture> => {
@@ -30,8 +33,10 @@ const loadImageTexture = async (src: string): Promise<THREE.Texture> => {
   return texture;
 };
 
-const loadVideoTexture = (src: string): Promise<THREE.Texture> =>
-  new Promise((resolve, reject) => {
+const loadVideoTexture = async (src: string): Promise<THREE.Texture> => {
+  const videoUrl = await loadGalleryVideoUrl(src);
+
+  return new Promise((resolve, reject) => {
     const video = document.createElement("video");
     video.muted = true;
     video.loop = true;
@@ -47,10 +52,11 @@ const loadVideoTexture = (src: string): Promise<THREE.Texture> =>
       texture.addEventListener("dispose", () => video.pause());
       resolve(texture);
     };
-    video.src = src;
+    video.src = videoUrl;
     // Low Power Mode refuses autoplay; the first frame still shows.
     video.play().catch(() => undefined);
   });
+};
 
 /** Stand-in for uTexture1 before any image has loaded, so the very first
  *  reveal wipes in from transparency (showing the modal's backdrop) instead
