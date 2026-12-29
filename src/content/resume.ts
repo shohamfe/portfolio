@@ -115,7 +115,7 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         id: "skills-front-end",
         title: "Front end",
         subtitle:
-          "React, TypeScript, Next.js, TanStack Query, Redux, React Hook Form, Tailwind CSS, MUI, Vitest",
+          "React, TypeScript, JavaScript, HTML, CSS, Next.js, TanStack Query, Redux, React Router, React Hook Form, Tailwind CSS, MUI, Leaflet, Vite, Vitest",
         bullets: [],
       },
       {
@@ -128,7 +128,8 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
       {
         id: "skills-product",
         title: "Product & design",
-        subtitle: "Product discovery, UX/UI design, design systems, Figma",
+        subtitle:
+          "Product discovery, UX/UI design, design systems, Figma, Photoshop, Illustrator",
         bullets: [],
       },
       {
