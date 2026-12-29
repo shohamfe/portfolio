@@ -22,7 +22,7 @@ export const GLASS_FRAGMENT_SHADER = `
   uniform sampler2D uTexture1, uTexture2;
   uniform float uProgress;
   uniform vec2 uResolution, uTexture1Size, uTexture2Size;
-  uniform float uRefractionStrength, uChromaticAberration, uBubbleClarity, uEdgeGlow, uLiquidFlow;
+  uniform float uRefractionStrength, uChromaticAberration, uBubbleClarity, uEdgeGlow, uLiquidFlow, uCornerRadius;
   varying vec2 vUv;
 
   vec2 getContainUV(vec2 uv, vec2 textureSize) {
@@ -39,6 +39,14 @@ export const GLASS_FRAGMENT_SHADER = `
 
   vec4 sampleContained(sampler2D tex, vec2 uv) {
     return isOutOfBounds(uv) ? vec4(0.0, 0.0, 0.0, 0.0) : texture2D(tex, uv);
+  }
+
+  float roundedCornerMask(vec2 uv, vec2 textureSize) {
+    vec2 s = uResolution / textureSize;
+    vec2 halfSize = textureSize * min(s.x, s.y) * 0.5;
+    vec2 cornerDistance = abs(uv - 0.5) * halfSize * 2.0 - halfSize + uCornerRadius;
+    float edgeDistance = length(max(cornerDistance, 0.0)) - uCornerRadius;
+    return 1.0 - smoothstep(-1.0, 0.0, edgeDistance);
   }
 
   void main() {
@@ -83,7 +91,8 @@ export const GLASS_FRAGMENT_SHADER = `
       revealed = mix(revealed, sampleContained(uTexture2, uv2), (uProgress - 0.95) / 0.05);
     }
 
-    vec4 previous = sampleContained(uTexture1, uv1);
+    revealed *= roundedCornerMask(uv2, uTexture2Size);
+    vec4 previous = sampleContained(uTexture1, uv1) * roundedCornerMask(uv1, uTexture1Size);
     gl_FragColor = mix(previous, revealed, insideCircle);
   }
 `;
