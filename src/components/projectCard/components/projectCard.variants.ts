@@ -29,11 +29,12 @@ export const projectCardStretchedLink =
 
 export const projectLinks = "flex shrink-0 flex-wrap gap-2";
 
-/** Sits above the stretched link so the chip keeps its own click target. */
-export const projectLinkAnchor = "relative z-10";
+/** Takes back the pointer events its card body lets through. */
+export const projectLinkAnchor = "pointer-events-auto";
 
+/** Above the stretched link, and lets clicks through to it. */
 export const projectCardBodyVariants = cva(
-  cn(PROJECT_FOLDER_BODY, "items-start gap-4 2xl:p-6"),
+  cn(PROJECT_FOLDER_BODY, "pointer-events-none z-10 items-start gap-4 2xl:p-6"),
   {
     variants: {
       layout: {
