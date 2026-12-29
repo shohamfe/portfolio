@@ -7,10 +7,9 @@ import { PAGE_SURFACE } from "@/lib/variants";
 
 export const stageScrollerOverrides = scrollerFullBleed;
 
-/** Spans the stage edge to edge, covering the page's dot grid from the bottom
- *  of the hero down. The hero itself gets no surface, which is what leaves it
- *  on the dots. */
-export const bodySurface = PAGE_SURFACE;
+/** Covers the page's dot grid from the summary down, and stays solid far enough
+ *  right to sit behind its last column. The hero above stays on the dots. */
+export const bodySurface = cn(PAGE_SURFACE, "xl:from-90%");
 
 export const sectionBleed = cn("w-full px-5 lg:pr-10", contentInset);
 
@@ -84,7 +83,7 @@ export const heroFactDivider =
 export const heroFactSpacer = "grow";
 
 export const glanceRoot =
-  "mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-3xl bg-surface-raised p-5 shadow-folder lg:p-6 sm:grid-cols-2 xl:grid-cols-4";
+  "mb-8 lg:mb-10 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4";
 
 export const glanceItem = "flex flex-col gap-1.5";
 

@@ -3,7 +3,6 @@ import { PiArrowLeft } from "react-icons/pi";
 import ProjectLinks from "@/components/projectCard/components/ProjectLinks";
 import TechStack from "@/components/techStack/TechStack";
 import { cn } from "@/lib/cn";
-import ProjectGlanceList from "./ProjectGlanceList";
 import {
   heroBack,
   heroEyebrow,
@@ -62,8 +61,6 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ project, detail }) => {
 
             <ProjectLinks project={project} />
           </div>
-
-          <ProjectGlanceList glance={detail.glance} />
         </div>
       </div>
     </div>

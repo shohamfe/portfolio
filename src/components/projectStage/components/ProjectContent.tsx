@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { useMemo } from "react";
 import ProjectDecisionCard from "./ProjectDecisionCard";
 import ProjectEvidenceCard from "./ProjectEvidenceCard";
+import ProjectGlanceList from "./ProjectGlanceList";
 import ProjectHero from "./ProjectHero";
 import ProjectPager from "./ProjectPager";
 import ProjectProse from "./ProjectProse";
@@ -57,8 +58,10 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
       <ProjectHero project={project} detail={detail} />
 
       <div id="project-body-surface" className={bodySurface}>
-        <div className={cn(sectionBleed, "pt-5")}>
+        <div className={cn(sectionBleed, "pt-6 lg:pt-8")}>
           <div className={sectionInner}>
+            <ProjectGlanceList glance={detail.glance} />
+
             <ProjectWindow
               caption={detail.visual.caption}
               badge={detail.visual.badge}
