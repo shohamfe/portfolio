@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { IDLE_FALLBACK_DELAY_MS } from "../constants/imageLightbox.constants";
-import { preloadGalleryItem } from "../helpers/loadGalleryMedia";
+import { loadGalleryImage } from "../helpers/loadGalleryImage";
 import { loadGlassCanvas } from "../helpers/loadGlassCanvas";
 import type { GalleryItem } from "../types/imageLightbox.types";
 
@@ -16,7 +16,9 @@ export const useGalleryPreload = (items: readonly GalleryItem[]): void => {
       if (isCancelled) return;
 
       void loadGlassCanvas();
-      items.forEach((item) => void preloadGalleryItem(item));
+      items.forEach((item) => {
+        loadGalleryImage(item.src).catch(() => undefined);
+      });
     };
 
     const preloadWhenIdle = () => {

@@ -1,7 +1,8 @@
 export interface GalleryItem {
   src: string;
   alt: string;
-  type: "image" | "video";
+  /** Plays in place once `src`, its first frame, has been revealed. */
+  videoSrc?: string;
 }
 
 export interface ImageGallery {
