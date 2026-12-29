@@ -1,5 +1,5 @@
 export const introRoot =
-  "flex w-full flex-col px-10 pt-12 bg-gradient-to-r from-surface-page from-80% to-transparent h-full min-h-0 lg:h-full lg:min-h-0 max-w-2xl lg:shrink-0";
+  "flex w-full flex-col px-10 pt-12 bg-surface-page h-full min-h-0 lg:h-full lg:min-h-0 max-w-2xl lg:shrink-0";
 
 export const introFixed = "flex shrink-0 flex-col gap-8";
 

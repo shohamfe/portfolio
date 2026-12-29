@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { caseStudyHref } from "@/constants/caseStudyPages";
 import { PROJECT_FOLDER_IMAGE_SIZES } from "../constants/projectBoard.constants";
+import { useBoardDrag } from "../hooks/projectBoard.hooks";
 import type { ProjectFolderProps } from "../types/projectBoard.types";
 import {
   folderBody,
@@ -22,6 +23,7 @@ const ProjectFolder: React.FC<ProjectFolderProps> = ({
   folderRef,
   onDragged,
 }) => {
+  const boardDrag = useBoardDrag();
   const wasDragged = useRef(false);
 
   const handleDragStart = () => {
@@ -41,8 +43,7 @@ const ProjectFolder: React.FC<ProjectFolderProps> = ({
       data-grabbable
       className={folderSlot}
       drag
-      dragMomentum={false}
-      dragElastic={0}
+      {...boardDrag}
       dragConstraints={boundaryRef}
       whileDrag={{ zIndex: 50 }}
       onPointerDown={() => {

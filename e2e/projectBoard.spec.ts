@@ -39,16 +39,44 @@ test("dragging a project folder moves it without navigating", async ({
   await expect(page).toHaveURL(/\/case-study\/procurement-planning-system$/);
 });
 
-test("a project folder cannot be dragged under the intro", async ({ page }) => {
+test("the canvas stretches past its edge and springs back", async ({
+  page,
+}) => {
   const folder = page.getByRole("link", { name: FOLDER_NAME });
-  const board = page.getByRole("region", { name: "Selected Work" });
+  const folderLeft = async () => (await folder.boundingBox())?.x ?? 0;
+  const before = await folder.boundingBox();
+  if (!before) throw new Error("The folder is not rendered");
+
+  const spotAboveFolder = { x: before.x + 5, y: before.y - 40 };
+  await page.mouse.move(spotAboveFolder.x, spotAboveFolder.y);
+  await page.mouse.down();
+  await page.mouse.move(5, spotAboveFolder.y, { steps: 20 });
+  const stretchedLeft = await folderLeft();
+  expect(stretchedLeft).toBeLessThan(before.x);
+
+  await page.mouse.up();
+  await expect.poll(folderLeft).toBeGreaterThan(stretchedLeft);
+  expect(await folderLeft()).toBeLessThan(before.x);
+});
+
+test("a project folder dropped under the intro can be panned back", async ({
+  page,
+}) => {
+  const folder = page.getByRole("link", { name: FOLDER_NAME });
+  const before = await folder.boundingBox();
+  if (!before) throw new Error("The folder is not rendered");
 
   await folder.hover();
   await page.mouse.down();
-  await page.mouse.move(5, 400, { steps: 8 });
+  await page.mouse.move(5, before.y + 50, { steps: 8 });
   await page.mouse.up();
 
-  const folderLeft = (await folder.boundingBox())?.x ?? 0;
-  const listLeft = (await board.getByRole("list").boundingBox())?.x ?? 0;
-  expect(folderLeft).toBeGreaterThanOrEqual(listLeft - 1);
+  await page.mouse.move(before.x + 40, before.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(before.x + 700, before.y + 60, { steps: 20 });
+  await page.mouse.up();
+
+  await expect
+    .poll(async () => (await folder.boundingBox())?.x)
+    .toBeGreaterThan(before.x - 50);
 });
