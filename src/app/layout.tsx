@@ -19,6 +19,8 @@ import {
 import { buildPageMetadata } from "@/lib/pageMetadata";
 import "./globals.css";
 
+const REVEAL_FALLBACK_MS = 4000;
+
 const syne = Syne({
   variable: "--font-syne",
   subsets: ["latin"],
@@ -87,12 +89,13 @@ const RootLayout: React.FC<Readonly<{ children: React.ReactNode }>> = ({
       <head>
         {/* Hides the document before first paint at mobile widths, where the
             server has no way to know it rendered the wrong tree; ViewportReveal
-            clears it once the client has picked. Raw and inline because
+            clears it once the client has picked, and the timeout does if the
+            client bundle never loads. Raw and inline because
             next/script's beforeInteractive is deferred into the __next_s queue,
             which drains after paint - too late to gate anything. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(window.matchMedia('${MOBILE_QUERY}').matches){document.documentElement.style.visibility='hidden'}}catch(e){}`,
+            __html: `try{if(window.matchMedia('${MOBILE_QUERY}').matches){document.documentElement.style.visibility='hidden';setTimeout(function(){document.documentElement.style.visibility=''},${REVEAL_FALLBACK_MS})}}catch(e){}`,
           }}
         />
 

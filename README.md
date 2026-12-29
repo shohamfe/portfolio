@@ -3,7 +3,7 @@
 Personal portfolio and interactive resume. Built from a Figma design, from concept to
 production.
 
-**Live:** _domain pending_
+**Live:** <https://www.shoham-fe.dev>
 
 ---
 
@@ -56,6 +56,8 @@ Open <http://localhost:3000>.
 ```bash
 npm run build    # production build
 npm run lint     # eslint
+npm test         # unit tests
+npm run test:e2e # browser tests, against a production build
 npx tsc --noEmit # typecheck
 ```
 

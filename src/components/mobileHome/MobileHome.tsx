@@ -40,7 +40,7 @@ const MobileHome: React.FC = () => {
         className={mobileScroll}
         style={{ paddingBottom: sheet.coverage }}
       >
-        <div id="bio-secions-container" className={bioSections}>
+        <div id="bio-sections-container" tabIndex={0} className={bioSections}>
           {sections.map((section) => (
             <section
               key={section.id}

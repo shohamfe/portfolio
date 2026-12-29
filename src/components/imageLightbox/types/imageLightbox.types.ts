@@ -1,7 +1,8 @@
 export interface GalleryItem {
   src: string;
   alt: string;
-  type: "image" | "video";
+  /** Plays in place once `src`, its first frame, has been revealed. */
+  videoSrc?: string;
 }
 
 export interface ImageGallery {
@@ -18,10 +19,8 @@ export interface ImageGalleryModalProps {
   gallery: ImageGallery;
 }
 
-export interface GlassTransitionCanvasProps {
-  /** The image to show. Changing this from a previous value crossfades to
-   *  it with the glass effect instead of cutting directly. */
-  src: string;
-  alt: string;
+export interface LightboxMediaProps extends GalleryItem {
   className?: string;
+  /** Called for a click on the empty space around the fitted media. */
+  onClickOutside: () => void;
 }

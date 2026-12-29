@@ -5,6 +5,7 @@ import { animate } from "motion/react";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
+  GLASS_CORNER_RADIUS,
   GLASS_TRANSITION_DURATION_S,
   GLASS_UNIFORM_DEFAULTS,
 } from "../constants/imageLightbox.constants";
@@ -12,26 +13,47 @@ import {
   GLASS_FRAGMENT_SHADER,
   GLASS_VERTEX_SHADER,
 } from "../constants/glassShader";
-import type { GlassTransitionCanvasProps } from "../types/imageLightbox.types";
+import { isOutsideContainedMedia } from "../helpers/imageLightbox.helpers";
+import { loadGalleryImage } from "../helpers/loadGalleryImage";
+import type { LightboxMediaProps } from "../types/imageLightbox.types";
 
-const loadTexture = (
-  loader: THREE.TextureLoader,
-  src: string,
-): Promise<THREE.Texture> =>
+const loadImageTexture = async (src: string): Promise<THREE.Texture> => {
+  const image = await loadGalleryImage(src);
+  const texture = new THREE.Texture(image);
+  texture.minFilter = texture.magFilter = THREE.LinearFilter;
+  texture.userData.size = new THREE.Vector2(
+    image.naturalWidth,
+    image.naturalHeight,
+  );
+  texture.needsUpdate = true;
+
+  return texture;
+};
+
+/** Resolves once a frame has really been shown, and leaves the video paused
+ *  there. Safari reports data as loaded before it has a frame to draw. */
+const loadVideoTexture = (src: string): Promise<THREE.VideoTexture> =>
   new Promise((resolve, reject) => {
-    loader.load(
-      src,
-      (texture) => {
-        texture.minFilter = texture.magFilter = THREE.LinearFilter;
-        texture.userData.size = new THREE.Vector2(
-          texture.image.width,
-          texture.image.height,
-        );
-        resolve(texture);
-      },
-      undefined,
-      reject,
-    );
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.onerror = reject;
+    video.ontimeupdate = () => {
+      if (video.currentTime === 0) return;
+
+      video.ontimeupdate = null;
+      video.pause();
+      const texture = new THREE.VideoTexture(video);
+      texture.userData.size = new THREE.Vector2(
+        video.videoWidth,
+        video.videoHeight,
+      );
+      texture.addEventListener("dispose", () => video.pause());
+      resolve(texture);
+    };
+    video.src = src;
+    video.play().catch(reject);
   });
 
 /** Stand-in for uTexture1 before any image has loaded, so the very first
@@ -48,8 +70,6 @@ BLANK_TEXTURE.needsUpdate = true;
 
 interface SceneRefs {
   material: THREE.ShaderMaterial;
-  loader: THREE.TextureLoader;
-  currentSrc: string | null;
   /** The texture currently promoted to uTexture1 - disposed once a
    *  transition replaces it, so GPU memory doesn't grow with every image
    *  visited. Safari in particular degrades hard once this leaks. */
@@ -60,10 +80,12 @@ interface SceneRefs {
 /** Displays `src` on a Three.js quad, crossfading to it with the glass
  *  refraction shader whenever it changes instead of cutting directly. Sized
  *  to whatever box its wrapping element occupies, not the viewport. */
-const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
+const GlassTransitionCanvas: React.FC<LightboxMediaProps> = ({
   src,
   alt,
+  videoSrc,
   className,
+  onClickOutside,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -104,6 +126,7 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
         uBubbleClarity: { value: GLASS_UNIFORM_DEFAULTS.bubbleClarity },
         uEdgeGlow: { value: GLASS_UNIFORM_DEFAULTS.edgeGlow },
         uLiquidFlow: { value: GLASS_UNIFORM_DEFAULTS.liquidFlow },
+        uCornerRadius: { value: GLASS_CORNER_RADIUS },
       },
       vertexShader: GLASS_VERTEX_SHADER,
       fragmentShader: GLASS_FRAGMENT_SHADER,
@@ -112,8 +135,6 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
 
     sceneRef.current = {
       material,
-      loader: new THREE.TextureLoader(),
-      currentSrc: null,
       currentTexture: null,
       stopTween: null,
     };
@@ -129,7 +150,15 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
 
+    // Safari may skip frame callbacks for a video outside the DOM, so its
+    // frames are uploaded here instead of relying on VideoTexture alone.
+    const refreshVideoFrame = (texture: THREE.Texture | null) => {
+      if (texture instanceof THREE.VideoTexture) texture.needsUpdate = true;
+    };
+
     const render = () => {
+      refreshVideoFrame(material.uniforms.uTexture1.value);
+      refreshVideoFrame(material.uniforms.uTexture2.value);
       renderer.render(scene, camera);
       animationFrame = requestAnimationFrame(render);
     };
@@ -162,12 +191,33 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
 
   useEffect(() => {
     const scene = sceneRef.current;
-    if (!scene || scene.currentSrc === src) return;
+    if (!scene) return;
 
     let isCancelled = false;
-    const { material, loader } = scene;
+    const { material } = scene;
 
-    loadTexture(loader, src).then((texture) => {
+    // Without a playable video (Low Power Mode, say) the still image stays.
+    const videoTexturePromise = videoSrc
+      ? loadVideoTexture(videoSrc).catch(() => null)
+      : null;
+
+    const showTexture = (texture: THREE.Texture) => {
+      material.uniforms.uTexture1.value = texture;
+      material.uniforms.uTexture1Size.value = texture.userData.size;
+      material.uniforms.uProgress.value = 0;
+      scene.currentTexture?.dispose();
+      scene.currentTexture = texture;
+    };
+
+    const playVideo = async () => {
+      const videoTexture = await videoTexturePromise;
+      if (!videoTexture || isCancelled || !sceneRef.current) return;
+
+      showTexture(videoTexture);
+      await videoTexture.image.play().catch(() => undefined);
+    };
+
+    loadImageTexture(src).then((texture) => {
       if (isCancelled || !sceneRef.current) return;
 
       // First load has no previous real image to wipe from, so uTexture1
@@ -200,12 +250,8 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
           material.uniforms.uProgress.value = value;
         },
         onComplete: () => {
-          material.uniforms.uTexture1.value = texture;
-          material.uniforms.uTexture1Size.value = texture.userData.size;
-          material.uniforms.uProgress.value = 0;
-          scene.currentSrc = src;
-          scene.currentTexture?.dispose();
-          scene.currentTexture = texture;
+          showTexture(texture);
+          void playVideo();
         },
       });
       scene.stopTween = () => controls.stop();
@@ -213,11 +259,30 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
 
     return () => {
       isCancelled = true;
+      void videoTexturePromise?.then((videoTexture) => {
+        if (videoTexture !== scene.currentTexture) videoTexture?.dispose();
+      });
     };
-  }, [src]);
+  }, [src, videoSrc]);
+
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    const box = event.currentTarget.getBoundingClientRect();
+    const point = { x: event.clientX - box.left, y: event.clientY - box.top };
+    const mediaSize = scene.material.uniforms.uTexture2Size
+      .value as THREE.Vector2;
+
+    if (isOutsideContainedMedia(point, box, mediaSize)) onClickOutside();
+  };
 
   return (
-    <div ref={containerRef} className={cn("relative", className)}>
+    <div
+      ref={containerRef}
+      className={cn("relative", className)}
+      onClick={handleClick}
+    >
       <canvas
         ref={canvasRef}
         role="img"
