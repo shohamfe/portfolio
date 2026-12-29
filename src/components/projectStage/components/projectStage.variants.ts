@@ -64,7 +64,7 @@ export const heroEyebrow =
   "font-code text-tiny tracking-[0.12em] uppercase text-accent";
 
 export const heroTitle =
-  "font-display text-[36px] leading-[1.02] tracking-[-0.01em] font-bold text-text-strong sm:text-[44px] lg:text-h1";
+  "w-fit font-display text-[36px] leading-[1.02] tracking-[-0.01em] font-bold text-text-strong sm:text-[44px] lg:text-h1";
 
 export const heroMeta = "text-body text-text-muted";
 

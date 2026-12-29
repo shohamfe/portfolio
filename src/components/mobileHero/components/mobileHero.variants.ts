@@ -1,5 +1,5 @@
 export const heroFixed =
-  "flex shrink-0 flex-col gap-3 px-5 [padding-top:calc(env(safe-area-inset-top)+1.5rem)]";
+  "flex shrink-0 flex-col gap-3 px-5 [view-transition-name:site-name] [padding-top:calc(env(safe-area-inset-top)+1.5rem)]";
 
 export const heroHeader = "flex flex-col gap-1";
 

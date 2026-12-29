@@ -1,5 +1,6 @@
 "use client";
 
+import ProjectTitleTransition from "@/components/projectTitleTransition/ProjectTitleTransition";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,7 +70,9 @@ const ProjectFolder: React.FC<ProjectFolderProps> = ({
         </span>
 
         <span className={folderBody}>
-          <span className={folderTitle}>{project.title}</span>
+          <ProjectTitleTransition projectId={project.id}>
+            <span className={folderTitle}>{project.title}</span>
+          </ProjectTitleTransition>
           <span className={folderMeta}>{project.meta}</span>
         </span>
       </Link>

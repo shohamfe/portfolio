@@ -1,3 +1,4 @@
+import PageTransition from "@/components/pageTransition/PageTransition";
 import MobileResume from "@/components/mobileResume/MobileResume";
 import ResumeStage from "@/components/resumeStage/ResumeStage";
 import { buildPageGraph } from "@/components/structuredData/helpers/structuredData.helpers";
@@ -28,11 +29,13 @@ const ResumePage = () => {
     <>
       <StructuredData graph={graph} />
 
-      <ViewportSwitch mobile={<MobileResume />}>
-        <main id="resume" className={resumePageRoot}>
-          <ResumeStage />
-        </main>
-      </ViewportSwitch>
+      <PageTransition>
+        <ViewportSwitch mobile={<MobileResume />}>
+          <main id="resume" className={resumePageRoot}>
+            <ResumeStage />
+          </main>
+        </ViewportSwitch>
+      </PageTransition>
     </>
   );
 };

@@ -6,7 +6,7 @@ export const navRoot =
 const glassSurface =
   "rounded-3xl border border-solid border-white bg-white/60 backdrop-blur-md";
 
-export const navCard = `pointer-events-auto relative z-10 flex h-[88px] flex-1 items-center justify-between px-6 pb-1 pt-2 shadow-nav ${glassSurface}`;
+export const navCard = `pointer-events-auto relative z-10 [view-transition-name:mobile-nav] flex h-[88px] flex-1 items-center justify-between px-6 pb-1 pt-2 shadow-nav ${glassSurface}`;
 
 export const navItem = "flex min-w-16 flex-col items-center justify-center";
 

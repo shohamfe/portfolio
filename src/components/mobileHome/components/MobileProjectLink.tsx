@@ -1,3 +1,4 @@
+import ProjectTitleTransition from "@/components/projectTitleTransition/ProjectTitleTransition";
 import Image from "next/image";
 import Link from "next/link";
 import { caseStudyHref } from "@/constants/caseStudyPages";
@@ -25,7 +26,9 @@ const MobileProjectLink: React.FC<MobileProjectLinkProps> = ({ project }) => {
       </span>
 
       <span className={projectLinkText}>
-        <span className={projectLinkTitle}>{project.title}</span>
+        <ProjectTitleTransition projectId={project.id}>
+          <span className={projectLinkTitle}>{project.title}</span>
+        </ProjectTitleTransition>
         <span className={projectLinkMeta}>{project.meta}</span>
       </span>
     </Link>

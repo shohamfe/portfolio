@@ -13,7 +13,13 @@ const SiteNav: React.FC<SiteNavProps> = ({ trailing, className }) => {
   const pathname = usePathname();
 
   return (
-    <div id="site-nav" className={cn("flex flex-col gap-3", className)}>
+    <div
+      id="site-nav"
+      className={cn(
+        "flex flex-col gap-3 [view-transition-name:site-nav]",
+        className,
+      )}
+    >
       <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
         {CONTACT_ITEMS.map((item) => (
           <li key={item.href}>

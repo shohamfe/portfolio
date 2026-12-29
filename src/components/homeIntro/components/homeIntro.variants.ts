@@ -5,7 +5,8 @@ export const introFixed = "flex shrink-0 flex-col gap-8";
 
 export const introHeader = "flex flex-col gap-3";
 
-export const introName = "font-display text-h2 font-extrabold text-text-strong";
+export const introName =
+  "w-fit font-display text-h2 font-extrabold text-text-strong [view-transition-name:site-name]";
 
 export const introRole = "font-display text-h5 text-text-strong";
 
