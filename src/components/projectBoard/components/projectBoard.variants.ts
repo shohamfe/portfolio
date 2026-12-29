@@ -7,9 +7,10 @@ export const boardRoot = "dot-grid overflow-hidden";
 export const boardVisibleArea =
   "pointer-events-none absolute inset-y-0 right-0 left-[42rem] after:absolute after:inset-y-0 after:left-0 after:w-6 after:bg-gradient-to-r after:from-surface-page after:to-transparent";
 
-/** Ignores the pointer, so a press between folders reaches the board and pans. */
+/** Ignores the pointer, so a press between folders reaches the board and pans.
+ *  Isolated so the folders stay below the edge fade before the first pan too. */
 export const boardPanLayer =
-  "pointer-events-none absolute top-1/2 left-1/2 flex items-center justify-center";
+  "pointer-events-none absolute top-1/2 left-1/2 isolate flex items-center justify-center";
 
 export const boardGrid =
   "relative grid w-[calc(100vw-42rem)] max-w-3xl grid-cols-2 gap-x-6 gap-y-12 px-6 xl:gap-x-12";
