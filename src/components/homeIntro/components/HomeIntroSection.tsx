@@ -1,6 +1,8 @@
+import Link from "next/link";
 import type { HomeIntroSectionProps } from "../types/homeIntro.types";
 import {
   introHeading,
+  introLink,
   introParagraph,
   introSection,
 } from "./homeIntro.variants";
@@ -9,6 +11,7 @@ const HomeIntroSection: React.FC<HomeIntroSectionProps> = ({
   id,
   title,
   paragraphs,
+  link,
 }) => {
   const headingId = `${id}-heading`;
 
@@ -27,6 +30,12 @@ const HomeIntroSection: React.FC<HomeIntroSectionProps> = ({
           {paragraph}
         </p>
       ))}
+
+      {link && (
+        <Link href={link.href} className={introLink}>
+          {link.label}
+        </Link>
+      )}
     </section>
   );
 };

@@ -1,4 +1,4 @@
-import { PRESSABLE } from "@/lib/variants";
+import { PRESSABLE, TEXT_LINK } from "@/lib/variants";
 
 export const proseRoot =
   "min-h-0 flex-1 overflow-y-auto pb-(--browser-bar-overlap)";
@@ -28,7 +28,7 @@ export const proseList =
 
 export const proseLinkList = "flex flex-col gap-2 font-body text-body";
 
-export const proseLink = `${PRESSABLE} w-fit text-accent underline underline-offset-4 hover:text-primary-300`;
+export const proseLink = TEXT_LINK;
 
 export const proseLinkDescription = "font-body text-small text-text-muted";
 

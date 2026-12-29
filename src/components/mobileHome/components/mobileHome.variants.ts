@@ -1,3 +1,5 @@
+import { TEXT_LINK } from "@/lib/variants";
+
 export const mobileRoot =
   "relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface-page";
 
@@ -13,6 +15,8 @@ export const bioHeader = "flex flex-col items-start gap-1";
 export const bioHeading = "font-display text-[24px] font-extrabold text-black";
 
 export const bioParagraph = "font-ui text-small text-text-muted";
+
+export const bioLink = `${TEXT_LINK} font-ui text-small`;
 
 export const projectLinks = "flex w-full flex-col gap-3";
 

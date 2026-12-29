@@ -10,9 +10,11 @@ import { MOBILE_CANVAS_ORIGIN } from "@/constants/mobile";
 import { CASE_STUDY_PROJECTS } from "@/content/caseStudy";
 import { HOME_SECTIONS, HOME_WORK_TITLE } from "@/content/home";
 import { motion } from "motion/react";
+import Link from "next/link";
 import {
   bioHeader,
   bioHeading,
+  bioLink,
   bioParagraph,
   bioSection,
   bioSections,
@@ -75,6 +77,12 @@ const MobileHome: React.FC = () => {
                   {paragraph}
                 </p>
               ))}
+
+              {section.link && (
+                <Link href={section.link.href} className={bioLink}>
+                  {section.link.label}
+                </Link>
+              )}
             </section>
           ))}
         </div>

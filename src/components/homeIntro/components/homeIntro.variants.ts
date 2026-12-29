@@ -1,3 +1,5 @@
+import { TEXT_LINK } from "@/lib/variants";
+
 export const introRoot =
   "flex w-full flex-col px-10 pt-12 bg-surface-page h-full min-h-0 lg:h-full lg:min-h-0 max-w-2xl lg:shrink-0";
 
@@ -29,3 +31,5 @@ export const introHeading =
   "font-display text-h2 font-extrabold text-text-strong";
 
 export const introParagraph = "font-body text-body text-text-muted";
+
+export const introLink = `${TEXT_LINK} font-body text-body`;

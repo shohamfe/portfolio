@@ -10,6 +10,7 @@ export interface HomeSection {
   id: string;
   title: string;
   paragraphs: readonly string[];
+  link?: { label: string; href: string };
 }
 
 export const HOME_SECTIONS: readonly HomeSection[] = [
@@ -29,6 +30,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
       "Front-end lead on a mission-critical IDF platform.",
       "Builds developer tools and AI agent integrations (Claude Code, MCP, Agentic Workflows).",
     ],
+    link: { label: "More about me", href: "/about" },
   },
 ];
 
