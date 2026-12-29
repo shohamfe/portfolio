@@ -14,7 +14,7 @@ import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import WebGL from "three/addons/capabilities/WebGL.js";
 import { PiCaretLeft, PiCaretRight, PiX } from "react-icons/pi";
-import PlainLightboxImage from "./components/PlainLightboxImage";
+import PlainLightboxMedia from "./components/PlainLightboxMedia";
 import {
   lightboxArrow,
   lightboxArrowLeft,
@@ -32,9 +32,9 @@ const GlassTransitionCanvas = dynamic(
   () =>
     import("./components/GlassTransitionCanvas")
       .then((canvasModule) =>
-        WebGL.isWebGL2Available() ? canvasModule.default : PlainLightboxImage,
+        WebGL.isWebGL2Available() ? canvasModule.default : PlainLightboxMedia,
       )
-      .catch(() => PlainLightboxImage),
+      .catch(() => PlainLightboxMedia),
   { ssr: false },
 );
 
@@ -67,6 +67,10 @@ const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({ gallery }) => {
     else if (event.key === "ArrowRight") next();
   };
 
+  const handleClick = (event: React.MouseEvent) => {
+    if (event.target === event.currentTarget) close();
+  };
+
   return (
     <FloatingPortal>
       <AnimatePresence>
@@ -80,18 +84,17 @@ const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({ gallery }) => {
               transition={LIGHTBOX_TRANSITION}
             />
 
-            {/* Everything a click shouldn't dismiss through - the image and
-             *  its controls - shares one floating ref, so useDismiss only
-             *  treats the backdrop itself as "outside". Sized and centered
-             *  itself (rather than display:contents passing that through to
-             *  the grid parent) since Safari has long-standing bugs placing
-             *  absolutely positioned descendants of a display:contents box. */}
+            {/* Fills the screen, so useDismiss never sees a press outside it
+             *  and handleClick closes the modal instead. Not display:contents:
+             *  Safari misplaces absolutely positioned descendants of one. */}
             <FloatingFocusManager context={context}>
               <div
                 ref={setFloating}
                 className="absolute inset-0 grid place-items-center"
-                onKeyDown={handleKeyDown}
-                {...getFloatingProps()}
+                {...getFloatingProps({
+                  onKeyDown: handleKeyDown,
+                  onClick: handleClick,
+                })}
               >
                 <motion.div
                   className={lightboxFigure}
@@ -100,32 +103,13 @@ const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({ gallery }) => {
                   exit={{ opacity: 0, scale: 0.92 }}
                   transition={LIGHTBOX_TRANSITION}
                 >
-                  {/* The glass shader only composites image textures - a
-                   *  video plays natively instead of wiping between frames.
-                   *  Sized to its own aspect ratio rather than stretched with
-                   *  object-contain: a video element paints its own
-                   *  letterboxing opaque black, so leaving the surrounding
-                   *  space to this transparent wrapper instead keeps the
-                   *  modal's blurred backdrop visible around it. */}
-                  {current.type === "video" ? (
-                    <div className="flex size-full items-center justify-center">
-                      <video
-                        key={current.src}
-                        src={current.src}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="max-h-full max-w-full"
-                      />
-                    </div>
-                  ) : (
-                    <GlassTransitionCanvas
-                      src={current.src}
-                      alt={current.alt}
-                      className="size-full"
-                    />
-                  )}
+                  <GlassTransitionCanvas
+                    src={current.src}
+                    alt={current.alt}
+                    type={current.type}
+                    className="size-full"
+                    onClickOutside={close}
+                  />
                 </motion.div>
 
                 {hasMultiple && (

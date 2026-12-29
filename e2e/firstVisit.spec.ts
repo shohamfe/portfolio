@@ -75,3 +75,22 @@ test("opens a case study image in the gallery", async ({ page }) => {
 
   await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
 });
+
+test("closes the gallery on a click beside the image but not on it", async ({
+  page,
+}) => {
+  await page.goto("/case-study/procurement-planning-system");
+  await page
+    .getByRole("button", { name: /full size/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  const canvas = dialog.locator("canvas");
+  await expect(canvas).toBeVisible();
+
+  await canvas.click();
+  await expect(dialog).toBeVisible();
+
+  await canvas.click({ position: { x: 300, y: 4 } });
+  await expect(dialog).toBeHidden();
+});
