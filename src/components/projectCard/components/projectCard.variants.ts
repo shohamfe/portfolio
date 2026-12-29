@@ -27,6 +27,8 @@ export const projectCardPreviewVariants = cva(PROJECT_FOLDER_PREVIEW, {
 export const projectCardStretchedLink =
   "absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+export const projectLinks = "flex shrink-0 flex-wrap gap-2";
+
 /** Sits above the stretched link so the chip keeps its own click target. */
 export const projectLinkAnchor = "relative z-10";
 
@@ -45,8 +47,7 @@ export const projectCardBodyVariants = cva(
 
 export const projectCardHeaderGroup = "flex w-full flex-col items-start gap-1";
 
-export const projectCardTitleRow =
-  "flex w-full items-start justify-between gap-4";
+export const projectCardTitleRow = "flex w-full flex-col items-start gap-2";
 
 export const projectCardTitle =
   "min-w-0 font-display text-[18px] leading-none font-bold text-text-strong 2xl:text-code";

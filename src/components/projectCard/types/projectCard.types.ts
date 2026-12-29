@@ -1,4 +1,4 @@
-import type { CaseStudyProject } from "@/content/caseStudy";
+import type { CaseStudyLink, CaseStudyProject } from "@/content/caseStudy";
 
 export interface ProjectCardProps {
   project: CaseStudyProject;
@@ -7,6 +7,11 @@ export interface ProjectCardProps {
   layout?: "stacked" | "wide";
 }
 
+export interface ProjectLinksProps {
+  project: CaseStudyProject;
+}
+
 export interface ProjectLinkChipProps {
   project: CaseStudyProject;
+  link: CaseStudyLink;
 }

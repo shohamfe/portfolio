@@ -16,7 +16,7 @@ import {
   projectCardTitleRow,
   projectCardVariants,
 } from "./components/projectCard.variants";
-import ProjectLinkChip from "./components/ProjectLinkChip";
+import ProjectLinks from "./components/ProjectLinks";
 import { PROJECT_CARD_IMAGE_SIZES } from "./constants/projectCard.constants";
 import { getProjectHref } from "./helpers/projectCard.helpers";
 import type { ProjectCardProps } from "./types/projectCard.types";
@@ -50,7 +50,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className={projectCardTitleRow}>
             <p className={projectCardTitle}>{title}</p>
 
-            <ProjectLinkChip project={project} />
+            <ProjectLinks project={project} />
           </div>
 
           <p className={projectCardMeta}>{meta}</p>

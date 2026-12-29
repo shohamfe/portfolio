@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PiArrowLeft } from "react-icons/pi";
-import ProjectLinkChip from "@/components/projectCard/components/ProjectLinkChip";
+import ProjectLinks from "@/components/projectCard/components/ProjectLinks";
 import TechStack from "@/components/techStack/TechStack";
 import { cn } from "@/lib/cn";
 import ProjectGlanceList from "./ProjectGlanceList";
@@ -60,7 +60,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ project, detail }) => {
 
             <div className={heroFactSpacer} />
 
-            <ProjectLinkChip project={project} />
+            <ProjectLinks project={project} />
           </div>
 
           <ProjectGlanceList glance={detail.glance} />

@@ -29,9 +29,9 @@ export const projectFactsList = (project: CaseStudyProject): string =>
     definition("Context", project.meta),
     definition("Role", project.role),
     definition("Tech", project.tech.join(", ")),
-    ...(project.link?.href
-      ? [definition("Link", link(project.link.label, project.link.href))]
-      : []),
+    ...project.links.map(({ label, href }) =>
+      href ? definition("Link", link(label, href)) : definition("State", label),
+    ),
   ]);
 
 const glanceList = (glance: ProjectGlance): string =>

@@ -84,7 +84,7 @@ export const heroFactDivider =
 export const heroFactSpacer = "grow";
 
 export const glanceRoot =
-  "mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-4";
+  "mt-8 grid grid-cols-1 gap-x-8 gap-y-5 rounded-3xl bg-surface-raised p-5 shadow-folder lg:p-6 sm:grid-cols-2 xl:grid-cols-4";
 
 export const glanceItem = "flex flex-col gap-1.5";
 

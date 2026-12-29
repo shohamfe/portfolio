@@ -479,14 +479,14 @@ const AURA_CLOUD_DETAIL: ProjectDetail = {
   backLabel: "Selected Work",
   glance: {
     problem: "IAM policy and the access AWS really allows drift apart.",
-    contribution: "Product design, frontend, API server and MCP server.",
+    contribution: "MCP server, API server, product design and frontend.",
     keyDecision: "A stale verdict outranks a blocked one.",
     status: "Development complete, checked against our own AWS test account.",
   },
   visual: {
     caption: "Dashboard - identity permission status",
     badge: "Academic Project",
-    note: "Real screenshots from the working app, run locally against our own test AWS account - not a hosted, public product yet.",
+    note: "Real screenshots from the working app, run locally against our own test AWS account.",
     image: "/case-study/aura-cloud/main.png",
     placeholder: "[ hero screenshot - dashboard, permission status ]",
   },
@@ -501,7 +501,7 @@ const AURA_CLOUD_DETAIL: ProjectDetail = {
   role: {
     title: "My Role",
     paragraphs: [
-      "A team of three, and I covered the most ground across it: product design, the frontend, the API server, and the MCP server - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
+      "A team of three, and I covered the most ground across it: the MCP server, the API server, product design, and the frontend - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
       "My teammates owned the rest: managing our AWS test environment, the crawlers that pull live data from AWS into Redis, and the logic service that reads Redis and writes verdicts back to MongoDB.",
     ],
   },

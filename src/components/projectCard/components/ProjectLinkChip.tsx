@@ -3,10 +3,8 @@ import { getProjectLinkIcon } from "../helpers/projectCard.helpers";
 import type { ProjectLinkChipProps } from "../types/projectCard.types";
 import { projectLinkAnchor } from "./projectCard.variants";
 
-const ProjectLinkChip: React.FC<ProjectLinkChipProps> = ({ project }) => {
-  const { accent, link, title } = project;
-
-  if (!link) return null;
+const ProjectLinkChip: React.FC<ProjectLinkChipProps> = ({ project, link }) => {
+  const { accent, title } = project;
 
   const chip = (
     <Chip
@@ -22,7 +20,9 @@ const ProjectLinkChip: React.FC<ProjectLinkChipProps> = ({ project }) => {
     return (
       <span>
         {chip}
-        <span className="sr-only">{link.unavailableReason}</span>
+        {link.unavailableReason && (
+          <span className="sr-only">{link.unavailableReason}</span>
+        )}
       </span>
     );
   }

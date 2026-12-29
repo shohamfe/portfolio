@@ -3,6 +3,14 @@
 
 export type CaseStudyAccent = "blue" | "green" | "pink" | "purple" | "yellow";
 
+/** A tag on a project, clickable when it has an `href`. */
+export interface CaseStudyLink {
+  label: "Live Demo" | "Source Code" | "Archived" | "In Production" | "Shipped";
+  href?: string;
+  /** Read out to screen readers when there is no `href`. */
+  unavailableReason?: string;
+}
+
 export interface CaseStudyProject {
   id: string;
   title: string;
@@ -12,12 +20,7 @@ export interface CaseStudyProject {
   tech: string[];
   image: string;
   accent: CaseStudyAccent;
-  link?: {
-    label: string;
-    href?: string;
-    /** Read out to screen readers when there is no `href`. */
-    unavailableReason?: string;
-  };
+  links: readonly CaseStudyLink[];
 }
 
 export interface CaseStudyThread {
@@ -43,6 +46,7 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["React", "TypeScript", "TanStack Query", "SAP Gateway"],
     image: "/case-study/procurement-system/main.png",
     accent: "blue",
+    links: [{ label: "In Production" }],
   },
   {
     id: "live-drone-patrol-console",
@@ -54,6 +58,7 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["React", "Leaflet"],
     image: "/case-study/drone/main.png",
     accent: "green",
+    links: [{ label: "Shipped" }],
   },
   {
     id: "octseven",
@@ -65,10 +70,12 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["Next.js", "Redux", "MUI"],
     image: "/case-study/octseven/main.png",
     accent: "pink",
-    link: {
-      label: "Archived",
-      unavailableReason: "the site was retired and its pages moved",
-    },
+    links: [
+      {
+        label: "Archived",
+        unavailableReason: "the site was retired and its pages moved",
+      },
+    ],
   },
   {
     id: "aura-cloud",
@@ -80,10 +87,13 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["React", "Node.js", "AWS", "MCP"],
     image: "/case-study/aura-cloud/main.png",
     accent: "purple",
-    link: {
-      label: "Source Code",
-      href: "https://github.com/giladyavneh/AuraCloud",
-    },
+    links: [
+      { label: "Live Demo", href: "https://aura-cloud.shoham-fe.dev/" },
+      {
+        label: "Source Code",
+        href: "https://github.com/giladyavneh/AuraCloud",
+      },
+    ],
   },
 ];
 
