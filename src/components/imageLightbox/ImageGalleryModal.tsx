@@ -99,7 +99,7 @@ const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({ gallery }) => {
                   <GlassTransitionCanvas
                     src={current.src}
                     alt={current.alt}
-                    type={current.type}
+                    videoSrc={current.videoSrc}
                     className="size-full"
                     onClickOutside={close}
                   />
