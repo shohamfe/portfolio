@@ -1,5 +1,5 @@
 /** Copy for a single project's case study page. The list page's copy lives in
- *  `caseStudy.ts`; this file carries the seven-section spine behind each card. */
+ *  `caseStudy.ts`; this file carries the section spine behind each card. */
 
 import { CASE_STUDY_PROJECTS, type CaseStudyProject } from "./caseStudy";
 
@@ -22,6 +22,44 @@ export interface ProjectProseSection {
   note?: string;
 }
 
+/** One planned value and the months it covers, counted from 1. */
+export interface PlanningRow {
+  item: string;
+  value: number;
+  startMonth: number;
+  endMonth: number;
+}
+
+export interface ProjectRedesign extends ProjectProseSection {
+  comparison: {
+    beforeTitle: string;
+    afterTitle: string;
+    note: string;
+    totalMonths: number;
+    rows: readonly PlanningRow[];
+  };
+}
+
+/** The whole case study in four lines, for a reader who stops at the hero. */
+export interface ProjectGlance {
+  problem: string;
+  contribution: string;
+  keyDecision: string;
+  status: string;
+}
+
+export const PROJECT_GLANCE_LABELS: readonly {
+  key: keyof ProjectGlance;
+  label: string;
+}[] = [
+  { key: "problem", label: "Problem" },
+  { key: "contribution", label: "My part" },
+  { key: "keyDecision", label: "Key decision" },
+  { key: "status", label: "Status" },
+];
+
+export const PLANNING_ENTRIES_LABEL = "values to type";
+
 export interface ProjectDecision {
   id: string;
   title: string;
@@ -42,10 +80,12 @@ export interface ProjectEvidenceItem {
 export interface ProjectDetail {
   eyebrow: string;
   backLabel: string;
+  glance: ProjectGlance;
   visual: ProjectVisual;
   stakes: ProjectProseSection;
   role: ProjectProseSection;
   problem: ProjectProseSection;
+  redesign?: ProjectRedesign;
   decisions: { title: string; items: readonly ProjectDecision[] };
   evidence: {
     title: string;
@@ -59,6 +99,14 @@ export interface ProjectDetail {
 const PROCUREMENT_DETAIL: ProjectDetail = {
   eyebrow: "Case Study",
   backLabel: "Selected Work",
+  glance: {
+    problem:
+      "Dozens of interlocking views over one catalogue, where one slow source could stall the whole screen.",
+    contribution: "UX research, Figma design and frontend development.",
+    keyDecision:
+      "Every widget owns its own data, so one slow source never stalls the screen.",
+    status: "MVP in production, in parallel with the legacy system.",
+  },
   visual: {
     caption: "Requirement planning - catalogue view",
     badge: "Reconstruction",
@@ -87,6 +135,25 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
       "Procurement planning is not one screen. It is dozens of interlocking views over the same catalogue: requirement tables tens of thousands of rows deep, dashboards pulling from several unrelated sources, and forms whose fields depend on what kind of item you happen to be planning for.",
       "Any one of those, built the obvious way, stalls the entire screen. The work was deciding where to put the boundaries so that no single slow thing could take the rest of the page down with it.",
     ],
+  },
+  redesign: {
+    title: "From Request to Screen",
+    paragraphs: [
+      "The first answer, from users and product management, was a table with 36 columns, one for each month. It was the request taken literally.",
+      "It meant scrolling sideways, never seeing the whole plan at once, and a screen left mostly empty. Worse, the same value often holds for twelve months or more, so a planner would have typed one number again and again.",
+      "I designed a Gantt chart instead. The planner enters a value once and marks the months it covers.",
+    ],
+    comparison: {
+      beforeTitle: "The 36-column table",
+      afterTitle: "The Gantt chart",
+      note: "Schematic, with sample values. Not the production screen.",
+      totalMonths: 36,
+      rows: [
+        { item: "Item A", value: 40, startMonth: 1, endMonth: 12 },
+        { item: "Item B", value: 12, startMonth: 7, endMonth: 24 },
+        { item: "Item C", value: 8, startMonth: 13, endMonth: 36 },
+      ],
+    },
   },
   decisions: {
     title: "Decisions",
@@ -185,6 +252,13 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
 const DRONE_DETAIL: ProjectDetail = {
   eyebrow: "Case Study",
   backLabel: "Selected Work",
+  glance: {
+    problem:
+      "The guard and the command room needed the same picture at the same time.",
+    contribution: "Solo frontend, plus UX/UI.",
+    keyDecision: "One interface with two permission levels, not two builds.",
+    status: "In daily operational use when I left.",
+  },
   visual: {
     caption: "Live console - map, video feed and telemetry",
     badge: "Reconstruction",
@@ -294,6 +368,13 @@ const DRONE_DETAIL: ProjectDetail = {
 const OCTSEVEN_DETAIL: ProjectDetail = {
   eyebrow: "Case Study",
   backLabel: "Selected Work",
+  glance: {
+    problem:
+      "Families needed a memorial platform within weeks, built by volunteers who had never worked together.",
+    contribution: "Home grid, profile page and both forms.",
+    keyDecision: "A person checks every profile before it goes live.",
+    status: "Shipped, later retired and merged into another platform.",
+  },
   visual: {
     caption: "Home page - memorial grid",
     badge: "Archived",
@@ -396,10 +477,16 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
 const AURA_CLOUD_DETAIL: ProjectDetail = {
   eyebrow: "Case Study",
   backLabel: "Selected Work",
+  glance: {
+    problem: "IAM policy and the access AWS really allows drift apart.",
+    contribution: "MCP server, API server, product design and frontend.",
+    keyDecision: "A stale verdict outranks a blocked one.",
+    status: "Development complete, checked against our own AWS test account.",
+  },
   visual: {
     caption: "Dashboard - identity permission status",
     badge: "Academic Project",
-    note: "Real screenshots from the working app, run locally against our own test AWS account - not a hosted, public product yet.",
+    note: "Real screenshots from the working app, run locally against our own test AWS account.",
     image: "/case-study/aura-cloud/main.png",
     placeholder: "[ hero screenshot - dashboard, permission status ]",
   },
@@ -414,7 +501,7 @@ const AURA_CLOUD_DETAIL: ProjectDetail = {
   role: {
     title: "My Role",
     paragraphs: [
-      "A team of three, and I covered the most ground across it: product design, the frontend, the API server, and the MCP server - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
+      "A team of three, and I covered the most ground across it: the MCP server, the API server, product design, and the frontend - the parts of the system a user or an LLM client actually touches, all reading from the same MongoDB.",
       "My teammates owned the rest: managing our AWS test environment, the crawlers that pull live data from AWS into Redis, and the logic service that reads Redis and writes verdicts back to MongoDB.",
     ],
   },

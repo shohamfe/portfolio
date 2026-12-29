@@ -1,32 +1,57 @@
-import { ACCENT_SURFACES } from "@/lib/variants";
+import { cn } from "@/lib/cn";
+import {
+  ACCENT_SURFACES,
+  PROJECT_FOLDER_BODY,
+  PROJECT_FOLDER_PREVIEW,
+} from "@/lib/variants";
 import { cva } from "class-variance-authority";
 
-export const projectCardVariants = cva(
-  "overflow-hidden rounded-2xl border border-solid shadow-folder transition duration-200 hover:-translate-y-1 hover:shadow-logo-card",
+export const projectCardVariants = cva("group relative w-full", {
+  variants: {
+    layout: {
+      stacked: "flex flex-col items-center",
+      wide: "grid grid-cols-[3fr_2fr] items-center",
+    },
+  },
+  defaultVariants: { layout: "stacked" },
+});
+
+export const projectCardPreviewVariants = cva(PROJECT_FOLDER_PREVIEW, {
+  variants: {
+    color: ACCENT_SURFACES,
+    layout: { stacked: "", wide: "w-full" },
+  },
+  defaultVariants: { color: "blue", layout: "stacked" },
+});
+
+export const projectCardStretchedLink =
+  "absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+export const projectLinks = "flex shrink-0 flex-wrap gap-2";
+
+/** Takes back the pointer events its card body lets through. */
+export const projectLinkAnchor = "pointer-events-auto";
+
+/** Above the stretched link, and lets clicks through to it. */
+export const projectCardBodyVariants = cva(
+  cn(PROJECT_FOLDER_BODY, "pointer-events-none z-10 items-start gap-4 2xl:p-6"),
   {
-    variants: { color: ACCENT_SURFACES },
-    defaultVariants: { color: "blue" },
+    variants: {
+      layout: {
+        stacked: "flex-1",
+        wide: "mt-0 -ml-10 w-[calc(100%+2.5rem)]",
+      },
+    },
+    defaultVariants: { layout: "stacked" },
   },
 );
 
-export const projectCardStretchedLink =
-  "absolute inset-0 z-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-export const projectCardImageSlot =
-  "relative aspect-[923/517] w-full shrink-0 overflow-hidden";
-
-export const projectCardImage = "mask-b-from-70% object-cover";
-
-export const projectCardBody =
-  "relative flex w-full flex-col items-start gap-4 px-4 pt-4 pb-4 2xl:px-10 2xl:pt-6 2xl:pb-10";
-
 export const projectCardHeaderGroup = "flex w-full flex-col items-start gap-1";
 
-export const projectCardTitleRow =
-  "flex w-full items-start justify-between gap-4";
+export const projectCardTitleRow = "flex w-full flex-col items-start gap-3";
 
 export const projectCardTitle =
-  "min-w-0 font-display text-[18px] leading-none text-text-strong 2xl:text-h5";
+  "min-w-0 font-display text-[18px] leading-none font-bold text-text-strong 2xl:text-code";
 
 export const projectCardMeta =
   "w-full text-small text-text-muted 2xl:text-body";

@@ -28,3 +28,11 @@ export const ACCENT_SURFACES = {
  *  out so the dot grid behind it reads through on the right. */
 export const PAGE_SURFACE =
   "bg-gradient-to-r from-surface-page from-80% to-transparent xl:from-60%";
+
+/** A project folder: a tilted screenshot tucked behind a frosted body, which
+ *  lifts when the `group` around it is hovered. */
+export const PROJECT_FOLDER_PREVIEW =
+  "relative aspect-video w-11/12 overflow-hidden rounded-xl border border-solid shadow-note transition-transform duration-300 ease-out -rotate-2 group-hover:-translate-y-3 group-hover:-rotate-4";
+
+export const PROJECT_FOLDER_BODY =
+  "relative -mt-10 flex w-full flex-col rounded-3xl border-2 border-solid border-white bg-white/80 p-4 shadow-folder backdrop-blur-md";

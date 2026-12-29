@@ -1,4 +1,9 @@
-import { ACCENT_SURFACES } from "@/lib/variants";
+import { cn } from "@/lib/cn";
+import {
+  ACCENT_SURFACES,
+  PROJECT_FOLDER_BODY,
+  PROJECT_FOLDER_PREVIEW,
+} from "@/lib/variants";
 import { cva } from "class-variance-authority";
 
 export const boardRoot = "dot-grid overflow-hidden";
@@ -22,16 +27,12 @@ export const techFolderSlot = "pointer-events-auto absolute top-1/2 left-1/2";
 export const folderLink =
   "group flex flex-col items-center rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
 
-export const folderPreviewVariants = cva(
-  "relative aspect-video w-11/12 overflow-hidden rounded-xl border border-solid shadow-note transition-transform duration-300 ease-out -rotate-2 group-hover:-translate-y-3 group-hover:-rotate-4",
-  {
-    variants: { color: ACCENT_SURFACES },
-    defaultVariants: { color: "blue" },
-  },
-);
+export const folderPreviewVariants = cva(PROJECT_FOLDER_PREVIEW, {
+  variants: { color: ACCENT_SURFACES },
+  defaultVariants: { color: "blue" },
+});
 
-export const folderBody =
-  "relative -mt-10 flex min-h-28 w-full flex-col gap-1 rounded-3xl border-2 border-solid border-white bg-white/80 p-4 shadow-folder backdrop-blur-md";
+export const folderBody = cn(PROJECT_FOLDER_BODY, "min-h-28 gap-1");
 
 export const folderTitle =
   "font-display text-small xl:text-body font-bold text-text-strong";
