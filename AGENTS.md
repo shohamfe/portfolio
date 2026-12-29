@@ -81,7 +81,7 @@ Always follow these rules unless explicitly instructed otherwise:
   * Viewport-dependent UI is split into separate component trees, switched at render time by `ViewportSwitch` (`src/components/viewportSwitch`), not by conditional Tailwind breakpoint classes sprinkled through one component. See `HomeIntro` vs `MobileHome`, `ResumeStage` vs `MobileResume`.
 
 * **Copy & user-facing text:**
-  * There is no i18n library in this project. All user-facing copy lives in `src/content/*.ts` as an exported `const` object per page/section (e.g. `HOME_CONTENT` in `src/content/home.ts`, `src/content/resume.ts`, `src/content/error.ts`), declared `as const` and imported into the components that render it. Never hardcode copy strings inline in a component — add or extend an entry in the relevant content file instead.
+  * There is no i18n library in this project. All user-facing copy lives in `src/content/*.ts` as an exported `const` object per page/section (e.g. `HOME_SECTIONS` in `src/content/home.ts`, `src/content/resume.ts`, `src/content/error.ts`), declared `as const` and imported into the components that render it. Never hardcode copy strings inline in a component — add or extend an entry in the relevant content file instead.
 
 * **Constants:**
   * Cross-cutting, non-copy constants live in `src/constants/*.ts`, one file per concern (`site.ts`, `mobile.ts`, `canvas.ts`, `tech.ts`, `resume.ts`). Component-local constants live in that component's own `constants/[name].constants.ts`.

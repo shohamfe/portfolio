@@ -12,7 +12,18 @@ export const bioHeader = "flex flex-col items-start gap-1";
 
 export const bioHeading = "font-display text-[24px] font-extrabold text-black";
 
-export const bioList =
-  "list-disc pl-5 font-ui text-small text-text-strong marker:text-default-400";
-
 export const bioParagraph = "font-ui text-small text-text-muted";
+
+export const projectLinks = "flex w-full flex-col gap-3";
+
+export const projectLink =
+  "flex items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+export const projectLinkImage =
+  "relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg border border-solid border-border-subtle";
+
+export const projectLinkText = "flex min-w-0 flex-col";
+
+export const projectLinkTitle = "font-body text-body text-text-strong";
+
+export const projectLinkMeta = "font-ui text-tiny text-text-muted";

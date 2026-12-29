@@ -1,6 +1,11 @@
+import { CASE_STUDY_PAGES } from "@/constants/caseStudyPages";
 import { CONTACT, LINKS, LOCATION, SITE } from "@/constants/site";
-import { TECH_FOLDERS } from "@/constants/tech";
-import { HOME_CONTENT } from "@/content/home";
+import { TECH_SUMMARY } from "@/constants/tech";
+import {
+  HOME_SECTIONS,
+  HOME_TECH_TITLE,
+  HOME_WORK_TITLE,
+} from "@/content/home";
 import { buildMarkdownDocument } from "@/lib/markdown/documentFrame";
 import {
   bulletList,
@@ -8,25 +13,27 @@ import {
   heading,
   joinBlocks,
   link,
+  linkListItem,
 } from "@/lib/markdown/markdownFormat";
 
 const HOME_HREF = "/";
-const TECH_HEADING = "Tech I work with";
 const CONTACT_HEADING = "Contact";
-
-const bulletSection = (title: string, bullets: readonly string[]): string =>
-  joinBlocks([heading(2, title), bulletList(bullets)]);
 
 const paragraphSection = (
   title: string,
   paragraphs: readonly string[],
 ): string => joinBlocks([heading(2, title), ...paragraphs]);
 
-const techSection = (): string =>
+const workSection = (): string =>
   joinBlocks([
-    heading(2, TECH_HEADING),
-    TECH_FOLDERS.map((folder) => folder.label).join(", ") + ".",
+    heading(2, HOME_WORK_TITLE),
+    CASE_STUDY_PAGES.map((page) =>
+      linkListItem(page.label, page.href, page.summary),
+    ).join("\n"),
   ]);
+
+const techSection = (): string =>
+  joinBlocks([heading(2, HOME_TECH_TITLE), TECH_SUMMARY]);
 
 const contactSection = (): string =>
   joinBlocks([
@@ -46,10 +53,10 @@ export const buildHomeMarkdown = (): string =>
     title: `${SITE.name} - ${SITE.role}`,
     lede: SITE.tagline,
     blocks: [
-      SITE.description,
-      bulletSection(HOME_CONTENT.passion.title, HOME_CONTENT.passion.bullets),
-      bulletSection(HOME_CONTENT.howIWork.title, HOME_CONTENT.howIWork.bullets),
-      paragraphSection(HOME_CONTENT.about.title, HOME_CONTENT.about.paragraphs),
+      workSection(),
+      ...HOME_SECTIONS.map((section) =>
+        paragraphSection(section.title, section.paragraphs),
+      ),
       techSection(),
       contactSection(),
     ],

@@ -72,8 +72,7 @@ export const SITE_PAGES = [
   {
     href: "/",
     label: "Home",
-    summary:
-      "Introduction, what I care about building, how I work, and the tech stack I reach for.",
+    summary: "Selected projects, how I work, and the tech stack I reach for.",
     priority: 1,
   },
   {

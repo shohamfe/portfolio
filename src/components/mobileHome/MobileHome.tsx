@@ -7,29 +7,23 @@ import HomeCanvas from "@/components/homeCanvas/HomeCanvas";
 import MobileHero from "@/components/mobileHero/MobileHero";
 import MobileNav from "@/components/mobileNav/MobileNav";
 import { MOBILE_CANVAS_ORIGIN } from "@/constants/mobile";
-import { SITE } from "@/constants/site";
-import { HOME_CONTENT } from "@/content/home";
+import { CASE_STUDY_PROJECTS } from "@/content/caseStudy";
+import { HOME_SECTIONS, HOME_WORK_TITLE } from "@/content/home";
 import { motion } from "motion/react";
 import {
   bioHeader,
   bioHeading,
-  bioList,
   bioParagraph,
   bioSection,
   bioSections,
   mobileRoot,
   mobileScroll,
+  projectLinks,
 } from "./components/mobileHome.variants";
-
-const { passion, howIWork, about } = HOME_CONTENT;
+import MobileProjectLink from "./components/MobileProjectLink";
 
 const MobileHome: React.FC = () => {
   const sheet = useSheetDrag();
-
-  const sections = [
-    { id: "passion", title: passion.title, bullets: passion.bullets },
-    { id: "how-i-work", title: howIWork.title, bullets: howIWork.bullets },
-  ];
 
   return (
     <main id="home" className={mobileRoot}>
@@ -41,7 +35,27 @@ const MobileHome: React.FC = () => {
         style={{ paddingBottom: sheet.coverage }}
       >
         <div id="bio-sections-container" tabIndex={0} className={bioSections}>
-          {sections.map((section) => (
+          <section
+            id="mobile-home-work"
+            aria-labelledby="mobile-work-heading"
+            className={bioSection}
+          >
+            <div className={bioHeader}>
+              <h2 id="mobile-work-heading" className={bioHeading}>
+                {HOME_WORK_TITLE}
+              </h2>
+
+              <span aria-hidden className={sectionUnderline} />
+            </div>
+
+            <div className={projectLinks}>
+              {CASE_STUDY_PROJECTS.map((project) => (
+                <MobileProjectLink key={project.id} project={project} />
+              ))}
+            </div>
+          </section>
+
+          {HOME_SECTIONS.map((section) => (
             <section
               key={section.id}
               id={`mobile-home-${section.id}`}
@@ -56,42 +70,19 @@ const MobileHome: React.FC = () => {
                 <span aria-hidden className={sectionUnderline} />
               </div>
 
-              <ul className={bioList}>
-                {section.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+              {section.paragraphs.map((paragraph) => (
+                <p key={paragraph} className={bioParagraph}>
+                  {paragraph}
+                </p>
+              ))}
             </section>
           ))}
-
-          <section
-            id="mobile-home-about"
-            aria-labelledby="mobile-about-heading"
-            className={bioSection}
-          >
-            <div className={bioHeader}>
-              <h2 id="mobile-about-heading" className={bioHeading}>
-                {about.title}
-              </h2>
-
-              <span aria-hidden className={sectionUnderline} />
-            </div>
-
-            <p className={bioParagraph}>{SITE.description}</p>
-
-            {about.paragraphs.map((paragraph) => (
-              <p key={paragraph} className={bioParagraph}>
-                {paragraph}
-              </p>
-            ))}
-          </section>
         </div>
       </motion.div>
 
       <BottomSheet sheet={sheet} title="Tech Stack">
         <HomeCanvas
           panOrigin={MOBILE_CANVAS_ORIGIN}
-          paintDots={false}
           tutorialEnabled={sheet.isExpanded}
         />
       </BottomSheet>
