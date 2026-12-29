@@ -40,6 +40,7 @@ const HomeIntroScroll: React.FC = () => {
               id={section.id}
               title={section.title}
               paragraphs={section.paragraphs}
+              link={section.link}
             />
           ))}
 

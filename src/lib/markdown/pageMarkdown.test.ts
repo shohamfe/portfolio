@@ -49,6 +49,8 @@ describe("buildPageMarkdown", () => {
     expect(markdown).toContain("IDF Teleprocessing Corps (via Inford Team)");
     expect(markdown).toContain("OctSeven.com");
     expect(markdown).toContain("B.Sc. Computer Science");
+    expect(markdown).toContain("### 2022-2023 - Front-End Developer");
+    expect(markdown).not.toContain("Reserved");
   });
 
   it("renders prose page links as absolute markdown links", () => {

@@ -4,6 +4,9 @@
 export const PRESSABLE =
   "transition-[color,background-color,box-shadow,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
+/** An inline text link, at the size of the text around it. */
+export const TEXT_LINK = `${PRESSABLE} w-fit text-accent underline underline-offset-4 hover:text-primary-300`;
+
 /** Neutral surface used by inactive pills and icon buttons. */
 export const NEUTRAL_SURFACE =
   "bg-default-300 text-default-800 hover:bg-default-400 active:bg-default-400 active:shadow-[inset_0_2px_5px_0_rgba(0,0,0,0.22)]";
