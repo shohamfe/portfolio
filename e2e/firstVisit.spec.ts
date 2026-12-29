@@ -39,10 +39,13 @@ for (const path of PAGES_WITH_HINT) {
 test("still shows the image when the canvas chunk fails to load", async ({
   page,
 }) => {
-  await page.goto("/case-study/procurement-planning-system", {
-    waitUntil: "networkidle",
+  await page.route(/_next\/static\/.*\.js/, async (route) => {
+    const response = await route.fetch();
+    const script = await response.text();
+    const isCanvasChunk = script.includes("WebGLRenderer");
+    await (isCanvasChunk ? route.abort() : route.fulfill({ response }));
   });
-  await page.route(/_next\/static\/.*\.js/, (route) => route.abort());
+  await page.goto("/case-study/procurement-planning-system");
   await page
     .getByRole("button", { name: /full size/ })
     .first()
@@ -93,4 +96,22 @@ test("closes the gallery on a click beside the image but not on it", async ({
 
   await canvas.click({ position: { x: 300, y: 4 } });
   await expect(dialog).toBeHidden();
+});
+
+test("opens the gallery without fetching the image again", async ({ page }) => {
+  await page.goto("/case-study/procurement-planning-system", {
+    waitUntil: "networkidle",
+  });
+  const requestsAfterOpen: string[] = [];
+  page.on("request", (request) => requestsAfterOpen.push(request.url()));
+  await page
+    .getByRole("button", { name: /full size/ })
+    .first()
+    .click();
+
+  await expect(page.getByRole("dialog").locator("canvas")).toBeVisible();
+  const heroRequests = requestsAfterOpen.filter(
+    (url) => url.includes("main.png") || url.endsWith(".js"),
+  );
+  expect(heroRequests).toEqual([]);
 });
