@@ -1,4 +1,5 @@
 import { absoluteUrl, SITE_PAGES } from "@/constants/site";
+import { LLMS_FULL_TXT_PATH } from "@/constants/llmsTxt";
 import {
   asDocument,
   heading,
@@ -38,11 +39,20 @@ const sourcesBlock = (currentHref: string): string => {
       "/llms.txt",
       "Site overview and the full list of pages.",
     ),
+    linkListItem(
+      "llms-full.txt",
+      LLMS_FULL_TXT_PATH,
+      "The resume and every case study in one file.",
+    ),
     linkListItem("sitemap.xml", "/sitemap.xml", "Every indexable URL."),
   ];
 
   return joinBlocks([heading(2, SOURCES_HEADING), sources.join("\n")]);
 };
+
+/** Keeps only a page's own content, for documents that join several pages. */
+export const withoutSiteFooter = (markdown: string): string =>
+  markdown.split(`\n\n${heading(2, OTHER_PAGES_HEADING)}`)[0];
 
 /** Wraps a page's own blocks in the H1, its sitemap summary, and the navigation
  *  footer every markdown representation shares. */

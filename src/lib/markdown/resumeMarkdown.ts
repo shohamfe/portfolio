@@ -16,24 +16,22 @@ const CONTACT_HEADING = "Contact";
 const CV_HEADING = "Download the CV";
 const HIGHLIGHTS_HEADING = "Highlights";
 
-/** The "Present" placeholder cycles through joke company names in the UI. Only
- *  the first reads as a statement of availability, so that is the one an agent
- *  gets. */
-const subtitleOf = (entry: ResumeEntry): string | null =>
-  entry.subtitleWords?.[0] ?? entry.subtitle ?? null;
+/** A visual hook that an agent would read as a real employer. */
+const PLACEHOLDER_SECTION_ID = "reserved";
+
+/** The timeline stores a range as "2022 2023" so it wraps under itself. */
+const yearRange = (year: string): string => year.replace(" ", "-");
 
 const entryHeading = (entry: ResumeEntry): string => {
   const title = entry.href ? link(entry.title, entry.href) : entry.title;
 
-  return heading(3, entry.year ? `${entry.year} - ${title}` : title);
+  return heading(3, entry.year ? `${yearRange(entry.year)} - ${title}` : title);
 };
 
 const entryBlock = (entry: ResumeEntry): string => {
-  const subtitle = subtitleOf(entry);
-
   return joinBlocks([
     entryHeading(entry),
-    subtitle ? `_${subtitle}_` : null,
+    entry.subtitle ? `_${entry.subtitle}_` : null,
     entry.bullets.length > 0 ? bulletList(entry.bullets) : null,
   ]);
 };
@@ -80,7 +78,9 @@ export const buildResumeMarkdown = (): string =>
       RESUME_DESCRIPTION,
       contactSection(),
       cvSection(),
-      ...RESUME_SECTIONS.map(sectionBlock),
+      ...RESUME_SECTIONS.filter(
+        (section) => section.id !== PLACEHOLDER_SECTION_ID,
+      ).map(sectionBlock),
       highlightsSection(),
     ],
   });
