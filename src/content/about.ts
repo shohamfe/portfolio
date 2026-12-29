@@ -19,7 +19,7 @@ export const ABOUT_CONTENT: ProsePageProps = {
       id: "about-work",
       title: "The problems I take on",
       paragraphs: [
-        "Most recently I was the front-end lead on a mission-critical React and SAP system that replaced a legacy platform, built inside an Agile team and used to drive annual procurement decisions.",
+        "Most recently I was the front-end lead on a mission-critical React and SAP system built to replace a legacy platform, developed inside an Agile team and used to drive annual procurement decisions.",
         "The work that interests me looks like that: a multi-source dashboard where every widget fetches, caches and parses its own data so it can load and fail independently; tables that render tens of thousands of rows with virtualization and server-side pagination; schema-driven forms that encode real business logic instead of a flat list of inputs.",
         "That kind of system is rarely solved on the client alone, so I spend a fair amount of time with backend engineers on schema and data-contract design, shaping the payload before it becomes a state management problem.",
       ],

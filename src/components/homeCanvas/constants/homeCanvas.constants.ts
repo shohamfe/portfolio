@@ -10,7 +10,7 @@ export const ARROW_DELTAS: Record<string, Offset> = {
 
 export const TUTORIAL_STORAGE_KEY = "portfolio:tutorial-canvas-seen";
 
-/** The folder that stays lit during stage 1 of the walkthrough. */
+/** The folder the stage 1 hint points at. */
 export const TUTORIAL_STAGE1_FOLDER_ID = "react";
 
 export const TUTORIAL_STAGE_1 = {

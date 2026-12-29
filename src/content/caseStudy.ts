@@ -68,12 +68,16 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     title: "OctSeven",
     meta: "October 7th Memorial Platform · Volunteer · 2023-2026",
     blurb:
-      "A public platform where families build memorial pages for the people they lost. Development started two weeks after October 7th.",
+      "A public platform where families built memorial pages for the people they lost. Development started two weeks after October 7th.",
     role: "Front-End Developer",
     tech: ["Next.js", "Redux", "MUI"],
     image: "/case-study/octseven.png",
     accent: "pink",
-    link: { label: "Visit Site", href: "https://www.octseven.com" },
+    link: {
+      label: "Archived",
+      href: "#",
+      unavailableReason: "the site was retired and its pages moved",
+    },
   },
   {
     id: "aura-cloud",
@@ -85,7 +89,10 @@ export const CASE_STUDY_PROJECTS: readonly CaseStudyProject[] = [
     tech: ["React", "Node.js", "AWS", "MCP"],
     image: "/case-study/aura-cloud.png",
     accent: "purple",
-    link: { label: "Source Code", href: "#" },
+    link: {
+      label: "Source Code",
+      href: "https://github.com/giladyavneh/AuraCloud",
+    },
   },
 ];
 

@@ -48,7 +48,6 @@ const HomeCanvas: React.FC<HomeCanvasProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const dragControls = useDragControls();
   const [reactFolderMoved, setReactFolderMoved] = useState(false);
-  const [canvasPanned, setCanvasPanned] = useState(false);
   const [isPanning, setIsPanning] = useState(false);
 
   const { offsets, moveBy } = usePersistedOffsets();
@@ -97,13 +96,7 @@ const HomeCanvas: React.FC<HomeCanvasProps> = ({
         dragMomentum={!prefersReducedMotion}
         onPointerDown={startPan}
         onDragStart={() => setIsPanning(true)}
-        onDragEnd={(_, info) => {
-          setIsPanning(false);
-
-          if (info.offset.x !== 0 || info.offset.y !== 0) {
-            setCanvasPanned(true);
-          }
-        }}
+        onDragEnd={() => setIsPanning(false)}
       >
         {TECH_FOLDERS.map((folder, index) => (
           <DraggableFolder
@@ -130,7 +123,6 @@ const HomeCanvas: React.FC<HomeCanvasProps> = ({
           stage1={TUTORIAL_STAGE_1}
           stage2={TUTORIAL_STAGE_2}
           stage1Complete={reactFolderMoved}
-          stage2Complete={canvasPanned}
         />
       )}
     </div>
