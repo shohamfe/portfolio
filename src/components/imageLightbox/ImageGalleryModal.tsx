@@ -12,9 +12,7 @@ import {
 import { cn } from "@/lib/cn";
 import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
-import WebGL from "three/addons/capabilities/WebGL.js";
 import { PiCaretLeft, PiCaretRight, PiX } from "react-icons/pi";
-import PlainLightboxMedia from "./components/PlainLightboxMedia";
 import {
   lightboxArrow,
   lightboxArrowLeft,
@@ -25,18 +23,11 @@ import {
   lightboxOverlay,
 } from "./components/imageLightbox.variants";
 import { LIGHTBOX_TRANSITION } from "./constants/imageLightbox.constants";
+import { loadGlassCanvas } from "./helpers/loadGlassCanvas";
+import { useGalleryPreload } from "./hooks/galleryPreload.hooks";
 import type { ImageGalleryModalProps } from "./types/imageLightbox.types";
 
-// Carries three.js, so it only downloads once a gallery is opened.
-const GlassTransitionCanvas = dynamic(
-  () =>
-    import("./components/GlassTransitionCanvas")
-      .then((canvasModule) =>
-        WebGL.isWebGL2Available() ? canvasModule.default : PlainLightboxMedia,
-      )
-      .catch(() => PlainLightboxMedia),
-  { ssr: false },
-);
+const GlassTransitionCanvas = dynamic(loadGlassCanvas, { ssr: false });
 
 /** One modal shared by every thumbnail on the page - opened at whichever
  *  index a thumbnail was clicked at, then steppable with prev/next without
@@ -44,6 +35,8 @@ const GlassTransitionCanvas = dynamic(
  *  moving between images crossfades with the glass shader instead. */
 const ImageGalleryModal: React.FC<ImageGalleryModalProps> = ({ gallery }) => {
   const { items, openIndex, isOpen, close, next, previous } = gallery;
+
+  useGalleryPreload(items);
 
   const {
     refs: { setFloating },
