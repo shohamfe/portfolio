@@ -29,9 +29,9 @@ export const introTitle =
 export const introLines =
   "flex flex-col font-display text-[24px] leading-normal font-bold text-text-strong lg:text-[32px]";
 
-export const projectList = "flex w-full flex-col gap-4";
+export const projectList = "flex w-full flex-col gap-10 pt-4";
 
-export const projectGrid = "grid w-full grid-cols-3 gap-4";
+export const projectGrid = "grid w-full grid-cols-3 gap-6";
 
 export const threadRow = "flex w-full items-stretch gap-4";
 

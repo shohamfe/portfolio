@@ -1,15 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import MagicCard from "@/components/magicCard/MagicCard";
-import Magnetic from "@/components/magnetic/Magnetic";
 import TechStack from "@/components/techStack/TechStack";
+import { cn } from "@/lib/cn";
 import {
   projectCardBlurb,
-  projectCardBody,
+  projectCardBodyVariants,
   projectCardHeaderGroup,
-  projectCardImageVariants,
-  projectCardImageSlot,
   projectCardMeta,
+  projectCardPreviewVariants,
   projectCardRole,
   projectCardRoleGroup,
   projectCardStretchedLink,
@@ -19,10 +17,7 @@ import {
   projectCardVariants,
 } from "./components/projectCard.variants";
 import ProjectLinkChip from "./components/ProjectLinkChip";
-import {
-  PROJECT_CARD_GLOW_COLORS,
-  PROJECT_CARD_IMAGE_SIZES,
-} from "./constants/projectCard.constants";
+import { PROJECT_CARD_IMAGE_SIZES } from "./constants/projectCard.constants";
 import { getProjectHref } from "./helpers/projectCard.helpers";
 import type { ProjectCardProps } from "./types/projectCard.types";
 
@@ -36,43 +31,39 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const caseStudyHref = getProjectHref(project.id);
 
   return (
-    <MagicCard
-      glowColor={PROJECT_CARD_GLOW_COLORS[accent]}
-      className={projectCardVariants({ color: accent, layout })}
-      gradientSize={620}
-    >
-      <div className={projectCardImageSlot}>
+    <article className={projectCardVariants({ layout })}>
+      <div
+        className={cn(projectCardPreviewVariants({ color: accent, layout }))}
+      >
         <Image
           src={image}
           alt={`${title} preview`}
           fill
           sizes={PROJECT_CARD_IMAGE_SIZES[layout]}
           priority={priority}
-          className={projectCardImageVariants({ layout })}
+          className="object-cover"
         />
       </div>
 
-      <Magnetic actionArea="global" range={240} intensity={0.25}>
-        <div className={projectCardBody}>
-          <div className={projectCardHeaderGroup}>
-            <div className={projectCardTitleRow}>
-              <p className={projectCardTitle}>{title}</p>
+      <div className={cn(projectCardBodyVariants({ layout }))}>
+        <div className={projectCardHeaderGroup}>
+          <div className={projectCardTitleRow}>
+            <p className={projectCardTitle}>{title}</p>
 
-              <ProjectLinkChip project={project} />
-            </div>
-
-            <p className={projectCardMeta}>{meta}</p>
+            <ProjectLinkChip project={project} />
           </div>
 
-          <p className={projectCardBlurb}>{blurb}</p>
-
-          <div className={projectCardRoleGroup}>
-            <p className={projectCardRole}>{role}</p>
-
-            <TechStack tech={tech} className={projectCardTech} />
-          </div>
+          <p className={projectCardMeta}>{meta}</p>
         </div>
-      </Magnetic>
+
+        <p className={projectCardBlurb}>{blurb}</p>
+
+        <div className={projectCardRoleGroup}>
+          <p className={projectCardRole}>{role}</p>
+
+          <TechStack tech={tech} className={projectCardTech} />
+        </div>
+      </div>
 
       {caseStudyHref && (
         <Link
@@ -81,7 +72,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           className={projectCardStretchedLink}
         />
       )}
-    </MagicCard>
+    </article>
   );
 };
 

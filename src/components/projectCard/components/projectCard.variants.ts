@@ -1,38 +1,47 @@
-import { ACCENT_SURFACES } from "@/lib/variants";
+import { cn } from "@/lib/cn";
+import {
+  ACCENT_SURFACES,
+  PROJECT_FOLDER_BODY,
+  PROJECT_FOLDER_PREVIEW,
+} from "@/lib/variants";
 import { cva } from "class-variance-authority";
 
-export const projectCardVariants = cva(
-  "overflow-hidden rounded-2xl border border-solid shadow-folder transition duration-200 hover:-translate-y-1 hover:shadow-logo-card",
-  {
-    variants: {
-      color: ACCENT_SURFACES,
-      layout: {
-        stacked: "",
-        wide: "grid grid-cols-[3fr_2fr] items-center",
-      },
-    },
-    defaultVariants: { color: "blue", layout: "stacked" },
-  },
-);
-
-export const projectCardStretchedLink =
-  "absolute inset-0 z-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-/** Sits above the stretched link so the chip keeps its own click target. */
-export const projectLinkAnchor = "relative z-10";
-
-export const projectCardImageSlot =
-  "relative aspect-video w-full shrink-0 overflow-hidden";
-
-export const projectCardImageVariants = cva("object-cover", {
+export const projectCardVariants = cva("group relative w-full", {
   variants: {
-    layout: { stacked: "mask-b-from-70%", wide: "mask-r-from-80%" },
+    layout: {
+      stacked: "flex flex-col items-center",
+      wide: "grid grid-cols-[3fr_2fr] items-center",
+    },
   },
   defaultVariants: { layout: "stacked" },
 });
 
-export const projectCardBody =
-  "relative flex w-full flex-col items-start gap-4 p-4 2xl:p-6";
+export const projectCardPreviewVariants = cva(PROJECT_FOLDER_PREVIEW, {
+  variants: {
+    color: ACCENT_SURFACES,
+    layout: { stacked: "", wide: "w-full" },
+  },
+  defaultVariants: { color: "blue", layout: "stacked" },
+});
+
+export const projectCardStretchedLink =
+  "absolute inset-0 z-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Sits above the stretched link so the chip keeps its own click target. */
+export const projectLinkAnchor = "relative z-10";
+
+export const projectCardBodyVariants = cva(
+  cn(PROJECT_FOLDER_BODY, "items-start gap-4 2xl:p-6"),
+  {
+    variants: {
+      layout: {
+        stacked: "flex-1",
+        wide: "mt-0 -ml-10 w-[calc(100%+2.5rem)]",
+      },
+    },
+    defaultVariants: { layout: "stacked" },
+  },
+);
 
 export const projectCardHeaderGroup = "flex w-full flex-col items-start gap-1";
 
@@ -40,7 +49,7 @@ export const projectCardTitleRow =
   "flex w-full items-start justify-between gap-4";
 
 export const projectCardTitle =
-  "min-w-0 font-display text-[18px] leading-none text-text-strong 2xl:text-code";
+  "min-w-0 font-display text-[18px] leading-none font-bold text-text-strong 2xl:text-code";
 
 export const projectCardMeta =
   "w-full text-small text-text-muted 2xl:text-body";
