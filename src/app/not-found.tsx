@@ -12,7 +12,7 @@ const AGENT_SOURCES = [
  *  guessed URL. */
 const NotFound: React.FC = () => {
   return (
-    <main className="mx-auto flex flex-1 flex-col items-center justify-center gap-6 px-6 py-16 text-center">
+    <main className="mx-auto flex flex-1 flex-col items-center justify-center gap-6 px-6 pt-16 pb-[calc(4rem+var(--browser-bar-overlap))] text-center">
       <p className="font-code text-code text-text-muted">404</p>
 
       <h1 className="font-display text-h2 text-text-strong">

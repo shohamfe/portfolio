@@ -1,5 +1,5 @@
 export const mobileRoot =
-  "relative flex min-h-0 flex-1 flex-col overflow-hidden bg-white";
+  "relative flex min-h-0 flex-1 flex-col overflow-hidden bg-surface-page";
 
 export const mobileScroll =
   "flex min-h-0 flex-1 flex-col gap-5 overflow-x-hidden px-5";

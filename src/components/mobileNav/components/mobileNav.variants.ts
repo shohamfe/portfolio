@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 export const navRoot =
-  "pointer-events-none fixed inset-x-0 bottom-0 z-30 flex h-32 items-end px-6 [padding-bottom:calc(env(safe-area-inset-bottom)+16px)]";
+  "pointer-events-none absolute inset-x-0 bottom-(--browser-bar-overlap) z-30 flex h-32 items-end px-6 [padding-bottom:calc(env(safe-area-inset-bottom)+16px)]";
 
 const glassSurface =
   "rounded-3xl border border-solid border-white bg-white/60 backdrop-blur-md";

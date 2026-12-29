@@ -4,7 +4,7 @@ import MobileHero from "@/components/mobileHero/MobileHero";
 import MobileNav from "@/components/mobileNav/MobileNav";
 import { mobileRoot } from "@/components/mobileHome/components/mobileHome.variants";
 import ProjectContent from "@/components/projectStage/components/ProjectContent";
-import { NAV_FOOTPRINT } from "@/constants/mobile";
+import { NAV_CLEARANCE } from "@/constants/mobile";
 import { projectScroll } from "./components/mobileProject.variants";
 import type { MobileProjectProps } from "./types/mobileProject.types";
 
@@ -21,7 +21,7 @@ const MobileProject: React.FC<MobileProjectProps> = ({
       <div
         id="mobile-project-scroll"
         className={projectScroll}
-        style={{ paddingBottom: NAV_FOOTPRINT }}
+        style={{ paddingBottom: NAV_CLEARANCE }}
       >
         <ProjectContent
           project={project}

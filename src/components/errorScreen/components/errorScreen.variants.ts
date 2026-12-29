@@ -1,5 +1,5 @@
 export const errorScreenRoot =
-  "dot-grid relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6 py-8";
+  "dot-grid relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6 pt-8 pb-[calc(2rem+var(--browser-bar-overlap))]";
 
 const glowCircleBase =
   "pointer-events-none absolute size-[600px] rounded-full blur-[120px]";

@@ -5,10 +5,10 @@ import { useMotionValue } from "motion/react";
 import { NAV_FOOTPRINT, SHEET_PEEK_GAP } from "@/constants/mobile";
 import { INTENT_TRAVEL, TAP_SLOP } from "../constants/bottomSheet.constants";
 
-const readSafeAreaBottom = (): number => {
+const readHiddenBottom = (): number => {
   const probe = document.createElement("div");
   probe.style.cssText =
-    "position:fixed;visibility:hidden;padding-bottom:env(safe-area-inset-bottom)";
+    "position:fixed;visibility:hidden;padding-bottom:calc(env(safe-area-inset-bottom) + var(--browser-bar-overlap))";
   document.body.appendChild(probe);
   const value = parseFloat(getComputedStyle(probe).paddingBottom) || 0;
   probe.remove();
@@ -44,7 +44,7 @@ export const useSheetDrag = () => {
     const measure = () => {
       const height = ref.current?.offsetHeight ?? 0;
       total.current = height;
-      const peek = NAV_FOOTPRINT + SHEET_PEEK_GAP + readSafeAreaBottom();
+      const peek = NAV_FOOTPRINT + SHEET_PEEK_GAP + readHiddenBottom();
       collapsed.current = Math.max(height - peek, 0);
 
       if (!isExpanded) y.set(collapsed.current);

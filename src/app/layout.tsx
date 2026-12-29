@@ -84,7 +84,7 @@ const RootLayout: React.FC<Readonly<{ children: React.ReactNode }>> = ({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${googleSansFlex.variable} ${googleSansCode.variable} ${inter.variable} ${heebo.variable} h-dvh bg-white antialiased`}
+      className={`${syne.variable} ${googleSansFlex.variable} ${googleSansCode.variable} ${inter.variable} ${heebo.variable} bg-surface-page h-[calc(100dvh+var(--browser-bar-overlap))] antialiased`}
     >
       <head>
         {/* Hides the document before first paint at mobile widths, where the
@@ -107,7 +107,7 @@ const RootLayout: React.FC<Readonly<{ children: React.ReactNode }>> = ({
         <link rel="preload" as="image" href="/cursors/hand.svg" />
         <link rel="preload" as="image" href="/cursors/grab.svg" />
       </head>
-      <body className="flex h-dvh flex-col overflow-hidden">
+      <body className="flex h-[calc(100dvh+var(--browser-bar-overlap))] flex-col overflow-hidden">
         {children}
         <ViewportReveal />
         <GAClickTracker />

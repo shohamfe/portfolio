@@ -9,7 +9,7 @@ import {
 import MobileHero from "@/components/mobileHero/MobileHero";
 import MobileNav from "@/components/mobileNav/MobileNav";
 import ProjectCard from "@/components/projectCard/ProjectCard";
-import { NAV_FOOTPRINT } from "@/constants/mobile";
+import { NAV_CLEARANCE } from "@/constants/mobile";
 import {
   CASE_STUDY_INTRO,
   CASE_STUDY_PROJECTS,
@@ -30,7 +30,7 @@ const MobileCaseStudy: React.FC = () => {
       <div
         id="mobile-case-study-scroll"
         className={mobileScroll}
-        style={{ paddingBottom: NAV_FOOTPRINT }}
+        style={{ paddingBottom: NAV_CLEARANCE }}
       >
         <div id="mobile-case-study-list" className={sectionList}>
           <CaseStudySectionIntro

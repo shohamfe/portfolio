@@ -1,5 +1,5 @@
 export const sheetRoot =
-  "dot-grid fixed inset-x-0 bottom-0 z-20 flex flex-col overflow-clip rounded-t-3xl border-t border-solid border-default-300 bg-surface-raised shadow-nav [padding-bottom:calc(env(safe-area-inset-bottom))]";
+  "dot-grid absolute inset-x-0 bottom-0 z-20 flex flex-col overflow-clip rounded-t-3xl border-t border-solid border-default-300 bg-surface-raised shadow-nav [padding-bottom:calc(env(safe-area-inset-bottom))]";
 
 export const sheetGripBar =
   "dot-grid absolute top-0 left-0 z-30 w-full flex shrink-0 touch-none flex-col items-center pointer-events-none gap-1.5 px-4 pt-3 backdrop-blur-md [-webkit-mask-image:linear-gradient(to_bottom,black,black_45%,transparent)] [mask-image:linear-gradient(to_bottom,black,black_45%,transparent)]";

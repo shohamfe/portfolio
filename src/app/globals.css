@@ -110,6 +110,18 @@
   --text-dormant: var(--color-default-600);
 
   --dot-grid-color: var(--color-default-300);
+
+  /* How far the page reaches past the bottom of the visible area. */
+  --browser-bar-overlap: 0px;
+}
+
+/* iPhone Safari cuts content off above its address bar unless the page runs past it. */
+@media (max-width: 1023px) and (display-mode: browser) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --browser-bar-overlap: calc(100lvh + 100px - 100dvh);
+    }
+  }
 }
 
 @theme inline {
