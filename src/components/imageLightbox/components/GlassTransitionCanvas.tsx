@@ -5,6 +5,7 @@ import { animate } from "motion/react";
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import {
+  GLASS_CORNER_RADIUS,
   GLASS_TRANSITION_DURATION_S,
   GLASS_UNIFORM_DEFAULTS,
 } from "../constants/imageLightbox.constants";
@@ -12,9 +13,10 @@ import {
   GLASS_FRAGMENT_SHADER,
   GLASS_VERTEX_SHADER,
 } from "../constants/glassShader";
-import type { GlassTransitionCanvasProps } from "../types/imageLightbox.types";
+import { isOutsideContainedMedia } from "../helpers/imageLightbox.helpers";
+import type { LightboxMediaProps } from "../types/imageLightbox.types";
 
-const loadTexture = (
+const loadImageTexture = (
   loader: THREE.TextureLoader,
   src: string,
 ): Promise<THREE.Texture> =>
@@ -32,6 +34,28 @@ const loadTexture = (
       undefined,
       reject,
     );
+  });
+
+const loadVideoTexture = (src: string): Promise<THREE.Texture> =>
+  new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.onerror = reject;
+    video.onloadeddata = () => {
+      const texture = new THREE.VideoTexture(video);
+      texture.userData.size = new THREE.Vector2(
+        video.videoWidth,
+        video.videoHeight,
+      );
+      texture.addEventListener("dispose", () => video.pause());
+      resolve(texture);
+    };
+    video.src = src;
+    // Low Power Mode refuses autoplay; the first frame still shows.
+    video.play().catch(() => undefined);
   });
 
 /** Stand-in for uTexture1 before any image has loaded, so the very first
@@ -60,10 +84,12 @@ interface SceneRefs {
 /** Displays `src` on a Three.js quad, crossfading to it with the glass
  *  refraction shader whenever it changes instead of cutting directly. Sized
  *  to whatever box its wrapping element occupies, not the viewport. */
-const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
+const GlassTransitionCanvas: React.FC<LightboxMediaProps> = ({
   src,
   alt,
+  type,
   className,
+  onClickOutside,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -104,6 +130,7 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
         uBubbleClarity: { value: GLASS_UNIFORM_DEFAULTS.bubbleClarity },
         uEdgeGlow: { value: GLASS_UNIFORM_DEFAULTS.edgeGlow },
         uLiquidFlow: { value: GLASS_UNIFORM_DEFAULTS.liquidFlow },
+        uCornerRadius: { value: GLASS_CORNER_RADIUS },
       },
       vertexShader: GLASS_VERTEX_SHADER,
       fragmentShader: GLASS_FRAGMENT_SHADER,
@@ -129,7 +156,15 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
 
+    // Safari may skip frame callbacks for a video outside the DOM, so its
+    // frames are uploaded here instead of relying on VideoTexture alone.
+    const refreshVideoFrame = (texture: THREE.Texture | null) => {
+      if (texture instanceof THREE.VideoTexture) texture.needsUpdate = true;
+    };
+
     const render = () => {
+      refreshVideoFrame(material.uniforms.uTexture1.value);
+      refreshVideoFrame(material.uniforms.uTexture2.value);
       renderer.render(scene, camera);
       animationFrame = requestAnimationFrame(render);
     };
@@ -167,8 +202,14 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
     let isCancelled = false;
     const { material, loader } = scene;
 
-    loadTexture(loader, src).then((texture) => {
-      if (isCancelled || !sceneRef.current) return;
+    const texturePromise =
+      type === "video" ? loadVideoTexture(src) : loadImageTexture(loader, src);
+
+    texturePromise.then((texture) => {
+      if (isCancelled || !sceneRef.current) {
+        texture.dispose();
+        return;
+      }
 
       // First load has no previous real image to wipe from, so uTexture1
       // falls back to the shared blank texture - the reveal then plays the
@@ -214,10 +255,26 @@ const GlassTransitionCanvas: React.FC<GlassTransitionCanvasProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [src]);
+  }, [src, type]);
+
+  const handleClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    const box = event.currentTarget.getBoundingClientRect();
+    const point = { x: event.clientX - box.left, y: event.clientY - box.top };
+    const mediaSize = scene.material.uniforms.uTexture2Size
+      .value as THREE.Vector2;
+
+    if (isOutsideContainedMedia(point, box, mediaSize)) onClickOutside();
+  };
 
   return (
-    <div ref={containerRef} className={cn("relative", className)}>
+    <div
+      ref={containerRef}
+      className={cn("relative", className)}
+      onClick={handleClick}
+    >
       <canvas
         ref={canvasRef}
         role="img"

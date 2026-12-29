@@ -10,5 +10,8 @@ export const GLASS_UNIFORM_DEFAULTS = {
   liquidFlow: 1.0,
 } as const;
 
+/** In CSS pixels. Matches the rounded-2xl of the non-WebGL fallback. */
+export const GLASS_CORNER_RADIUS = 16;
+
 /** How long a next/previous crossfade takes to sweep across the frame. */
 export const GLASS_TRANSITION_DURATION_S = 1.1;
