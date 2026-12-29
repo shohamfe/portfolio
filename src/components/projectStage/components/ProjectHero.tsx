@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { PiArrowLeft } from "react-icons/pi";
-import Chip from "@/components/chip/Chip";
-import {
-  getProjectLinkAriaLabel,
-  getProjectLinkIcon,
-} from "@/components/projectCard/helpers/projectCard.helpers";
+import ProjectLinks from "@/components/projectCard/components/ProjectLinks";
 import TechStack from "@/components/techStack/TechStack";
 import { cn } from "@/lib/cn";
-import ProjectPager from "./ProjectPager";
 import {
   heroBack,
   heroEyebrow,
@@ -29,30 +24,9 @@ import {
 import { CASE_STUDY_ROUTE } from "../constants/projectStage.constants";
 import type { ProjectHeroProps } from "../types/projectStage.types";
 
-const ProjectHero: React.FC<ProjectHeroProps> = ({
-  project,
-  detail,
-  previousProject,
-  nextProject,
-}) => {
-  const linkChip = (
-    <Chip
-      color={project.accent}
-      variant="bordered"
-      startContent={getProjectLinkIcon(project.link.label)}
-    >
-      {project.link.label}
-    </Chip>
-  );
-
+const ProjectHero: React.FC<ProjectHeroProps> = ({ project, detail }) => {
   return (
     <div className={heroRoot}>
-      <ProjectPager
-        variant="bar"
-        previousProject={previousProject}
-        nextProject={nextProject}
-      />
-
       <div className={cn(sectionBleed, "pt-6 lg:pt-10")}>
         <div className={sectionInner}>
           <Link href={CASE_STUDY_ROUTE} className={heroBack}>
@@ -85,20 +59,7 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({
 
             <div className={heroFactSpacer} />
 
-            {project.link.href === "#" ? (
-              <span aria-label={getProjectLinkAriaLabel(project.link)}>
-                {linkChip}
-              </span>
-            ) : (
-              <a
-                href={project.link.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.link.label} for ${project.title}`}
-              >
-                {linkChip}
-              </a>
-            )}
+            <ProjectLinks project={project} />
           </div>
         </div>
       </div>

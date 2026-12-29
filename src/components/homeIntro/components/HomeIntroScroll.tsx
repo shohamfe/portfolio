@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import RulerScrollbar from "@/components/rulerScrollbar/RulerScrollbar";
 import { useSmoothScrollProgress } from "@/hooks/smoothScroll.hooks";
-import { HOME_CONTENT } from "@/content/home";
-import HomeIntroAboutSection from "./HomeIntroAboutSection";
+import { TECH_SUMMARY } from "@/constants/tech";
+import { HOME_SECTIONS, HOME_TECH_TITLE } from "@/content/home";
 import HomeIntroSection from "./HomeIntroSection";
 import {
   introContent,
@@ -12,8 +12,6 @@ import {
   introScroll,
   introScroller,
 } from "./homeIntro.variants";
-
-const { passion, howIWork, about } = HOME_CONTENT;
 
 const HomeIntroScroll: React.FC = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -36,21 +34,20 @@ const HomeIntroScroll: React.FC = () => {
 
       <div id="home-intro-scroller" ref={wrapperRef} className={introScroller}>
         <div id="home-intro-content" ref={contentRef} className={introContent}>
-          <HomeIntroSection
-            id="home-passion"
-            headingId="passion-heading"
-            title={passion.title}
-            bullets={passion.bullets}
-          />
+          {HOME_SECTIONS.map((section) => (
+            <HomeIntroSection
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              paragraphs={section.paragraphs}
+            />
+          ))}
 
           <HomeIntroSection
-            id="home-how-i-work"
-            headingId="how-i-work-heading"
-            title={howIWork.title}
-            bullets={howIWork.bullets}
+            id="tech"
+            title={HOME_TECH_TITLE}
+            paragraphs={[TECH_SUMMARY]}
           />
-
-          <HomeIntroAboutSection about={about} />
         </div>
       </div>
     </div>

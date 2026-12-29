@@ -11,8 +11,11 @@ import {
   contentRoot,
   introGroupSpaced,
   projectGrid,
+  projectList,
   threadRow,
 } from "./caseStudyStage.variants";
+
+const [leadProject, ...otherProjects] = CASE_STUDY_PROJECTS;
 
 const CaseStudyContent: React.FC = () => {
   return (
@@ -22,14 +25,14 @@ const CaseStudyContent: React.FC = () => {
         lines={CASE_STUDY_INTRO.lines}
       />
 
-      <div className={projectGrid}>
-        {CASE_STUDY_PROJECTS.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            priority={index === 0}
-          />
-        ))}
+      <div className={projectList}>
+        <ProjectCard project={leadProject} layout="wide" priority />
+
+        <div className={projectGrid}>
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </div>
 
       <CaseStudySectionIntro
