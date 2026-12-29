@@ -7,7 +7,7 @@ export const headerRoot =
   "pointer-events-none inset-x-0 flex min-h-40 flex-col justify-between gap-4 px-10 pt-12 pb-8";
 
 export const headerName =
-  "pointer-events-auto w-fit font-display text-h2 font-extrabold text-text-strong";
+  "pointer-events-auto w-fit font-display text-h2 font-extrabold text-text-strong [view-transition-name:site-name]";
 
 export const stageBody = "relative flex min-h-0 flex-1 gap-6";
 

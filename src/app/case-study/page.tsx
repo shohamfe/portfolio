@@ -1,3 +1,4 @@
+import PageTransition from "@/components/pageTransition/PageTransition";
 import CaseStudyStage from "@/components/caseStudyStage/CaseStudyStage";
 import MobileCaseStudy from "@/components/mobileCaseStudy/MobileCaseStudy";
 import { buildPageGraph } from "@/components/structuredData/helpers/structuredData.helpers";
@@ -28,11 +29,13 @@ const CaseStudyPage = () => {
     <>
       <StructuredData graph={graph} />
 
-      <ViewportSwitch mobile={<MobileCaseStudy />}>
-        <main id="case-study" className={caseStudyPageRoot}>
-          <CaseStudyStage />
-        </main>
-      </ViewportSwitch>
+      <PageTransition>
+        <ViewportSwitch mobile={<MobileCaseStudy />}>
+          <main id="case-study" className={caseStudyPageRoot}>
+            <CaseStudyStage />
+          </main>
+        </ViewportSwitch>
+      </PageTransition>
     </>
   );
 };

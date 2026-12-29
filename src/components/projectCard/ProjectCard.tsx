@@ -1,3 +1,4 @@
+import ProjectTitleTransition from "@/components/projectTitleTransition/ProjectTitleTransition";
 import Image from "next/image";
 import Link from "next/link";
 import TechStack from "@/components/techStack/TechStack";
@@ -50,7 +51,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className={projectCardTitleRow}>
             <ProjectLinks project={project} />
 
-            <p className={projectCardTitle}>{title}</p>
+            <ProjectTitleTransition projectId={project.id}>
+              <p className={projectCardTitle}>{title}</p>
+            </ProjectTitleTransition>
           </div>
 
           <p className={projectCardMeta}>{meta}</p>

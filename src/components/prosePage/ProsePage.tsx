@@ -1,3 +1,4 @@
+import PageTransition from "@/components/pageTransition/PageTransition";
 import Link from "next/link";
 import { PiArrowLeft } from "react-icons/pi";
 import ProseSection from "./components/ProseSection";
@@ -21,28 +22,30 @@ const ProsePage: React.FC<ProsePageProps> = ({
   footnote,
 }) => {
   return (
-    <main className={proseRoot}>
-      <article className={proseContainer}>
-        <header className={proseHeader}>
-          <Link href={PROSE_BACK_LINK.href} className={proseBackLink}>
-            <PiArrowLeft aria-hidden />
-            {PROSE_BACK_LINK.label}
-          </Link>
+    <PageTransition>
+      <main className={proseRoot}>
+        <article className={proseContainer}>
+          <header className={proseHeader}>
+            <Link href={PROSE_BACK_LINK.href} className={proseBackLink}>
+              <PiArrowLeft aria-hidden />
+              {PROSE_BACK_LINK.label}
+            </Link>
 
-          <h1 className={proseTitle}>{title}</h1>
+            <h1 className={proseTitle}>{title}</h1>
 
-          {lede && <p className={proseLede}>{lede}</p>}
-        </header>
+            {lede && <p className={proseLede}>{lede}</p>}
+          </header>
 
-        <div className={proseSections}>
-          {sections.map((section) => (
-            <ProseSection key={section.id} section={section} />
-          ))}
-        </div>
+          <div className={proseSections}>
+            {sections.map((section) => (
+              <ProseSection key={section.id} section={section} />
+            ))}
+          </div>
 
-        {footnote && <p className={proseFootnote}>{footnote}</p>}
-      </article>
-    </main>
+          {footnote && <p className={proseFootnote}>{footnote}</p>}
+        </article>
+      </main>
+    </PageTransition>
   );
 };
 

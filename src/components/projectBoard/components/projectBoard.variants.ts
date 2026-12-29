@@ -35,6 +35,6 @@ export const folderPreviewVariants = cva(PROJECT_FOLDER_PREVIEW, {
 export const folderBody = cn(PROJECT_FOLDER_BODY, "min-h-28 gap-1");
 
 export const folderTitle =
-  "font-display text-small xl:text-body font-bold text-text-strong";
+  "w-fit font-display text-small xl:text-body font-bold text-text-strong";
 
 export const folderMeta = "font-ui text-tiny text-text-muted";

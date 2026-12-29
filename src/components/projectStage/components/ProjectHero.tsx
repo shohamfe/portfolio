@@ -1,3 +1,4 @@
+import ProjectTitleTransition from "@/components/projectTitleTransition/ProjectTitleTransition";
 import Link from "next/link";
 import { PiArrowLeft } from "react-icons/pi";
 import ProjectLinks from "@/components/projectCard/components/ProjectLinks";
@@ -37,7 +38,9 @@ const ProjectHero: React.FC<ProjectHeroProps> = ({ project, detail }) => {
           <div className={heroHead}>
             <span className={heroEyebrow}>{detail.eyebrow}</span>
 
-            <h1 className={heroTitle}>{project.title}</h1>
+            <ProjectTitleTransition projectId={project.id}>
+              <h1 className={heroTitle}>{project.title}</h1>
+            </ProjectTitleTransition>
 
             <p className={heroMeta}>{project.meta}</p>
 

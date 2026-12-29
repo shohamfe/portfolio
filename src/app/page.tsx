@@ -1,3 +1,4 @@
+import PageTransition from "@/components/pageTransition/PageTransition";
 import HomeIntro from "@/components/homeIntro/HomeIntro";
 import MobileHome from "@/components/mobileHome/MobileHome";
 import ProjectBoard from "@/components/projectBoard/ProjectBoard";
@@ -34,13 +35,15 @@ const HomePage = () => {
     <>
       <StructuredData graph={graph} />
 
-      <ViewportSwitch mobile={<MobileHome />}>
-        <main id="home" className={homePageRoot}>
-          <HomeIntro className={homeIntroSlot} />
+      <PageTransition>
+        <ViewportSwitch mobile={<MobileHome />}>
+          <main id="home" className={homePageRoot}>
+            <HomeIntro className={homeIntroSlot} />
 
-          <ProjectBoard className={projectBoardSlot} />
-        </main>
-      </ViewportSwitch>
+            <ProjectBoard className={projectBoardSlot} />
+          </main>
+        </ViewportSwitch>
+      </PageTransition>
     </>
   );
 };

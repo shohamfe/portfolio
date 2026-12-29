@@ -26,7 +26,7 @@ const HomeIntroHeader: React.FC = () => {
           {SITE.tagline}
         </p>
 
-        <SiteNav className="mt-2" trailing={<DownloadCvButton />} />
+        <SiteNav className="mt-2 w-fit" trailing={<DownloadCvButton />} />
       </header>
 
       <hr className={introDivider} />

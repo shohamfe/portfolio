@@ -1,3 +1,4 @@
+import PageTransition from "@/components/pageTransition/PageTransition";
 import MobileProject from "@/components/mobileProject/MobileProject";
 import ProjectStage from "@/components/projectStage/ProjectStage";
 import { buildPageGraph } from "@/components/structuredData/helpers/structuredData.helpers";
@@ -72,25 +73,27 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
     <>
       <StructuredData graph={graph} />
 
-      <ViewportSwitch
-        mobile={
-          <MobileProject
-            project={project}
-            detail={detail}
-            previousProject={previousProject}
-            nextProject={nextProject}
-          />
-        }
-      >
-        <main id="project" className={caseStudyPageRoot}>
-          <ProjectStage
-            project={project}
-            detail={detail}
-            previousProject={previousProject}
-            nextProject={nextProject}
-          />
-        </main>
-      </ViewportSwitch>
+      <PageTransition>
+        <ViewportSwitch
+          mobile={
+            <MobileProject
+              project={project}
+              detail={detail}
+              previousProject={previousProject}
+              nextProject={nextProject}
+            />
+          }
+        >
+          <main id="project" className={caseStudyPageRoot}>
+            <ProjectStage
+              project={project}
+              detail={detail}
+              previousProject={previousProject}
+              nextProject={nextProject}
+            />
+          </main>
+        </ViewportSwitch>
+      </PageTransition>
     </>
   );
 };

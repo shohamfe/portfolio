@@ -24,6 +24,6 @@ export const projectLinkImage =
 
 export const projectLinkText = "flex min-w-0 flex-col";
 
-export const projectLinkTitle = "font-body text-body text-text-strong";
+export const projectLinkTitle = "w-fit font-body text-body text-text-strong";
 
 export const projectLinkMeta = "font-ui text-tiny text-text-muted";
