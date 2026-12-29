@@ -93,9 +93,9 @@ export const RESUME_SECTIONS: readonly ResumeSection[] = [
         href: "https://github.com/giladyavneh/AuraCloud",
         subtitle: "Academic Project",
         bullets: [
-          "Owned the product design, front end, API server and MCP server (React, TypeScript, Node.js) of a developer tool that surfaces AWS permission mismatches, in a team of three.",
-          "Built the API server's guard rails: verdicts older than 60 seconds show as stale, and MongoDB transactions stop concurrent changes from leaving a company without a manager.",
+          "Owned the MCP server, API server, product design and front end (React, TypeScript, Node.js) of a developer tool that surfaces AWS permission mismatches, in a team of three.",
           "Built an MCP server exposing system data as tools, enabling LLM-based AI agents to query it autonomously.",
+          "Built the API server's guard rails: verdicts older than 60 seconds show as stale, and MongoDB transactions stop concurrent changes from leaving a company without a manager.",
         ],
       },
       {
