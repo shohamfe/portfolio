@@ -1,6 +1,7 @@
 import { PRESSABLE } from "@/lib/variants";
 
-export const proseRoot = "min-h-0 flex-1 overflow-y-auto";
+export const proseRoot =
+  "min-h-0 flex-1 overflow-y-auto pb-(--browser-bar-overlap)";
 
 export const proseContainer =
   "mx-auto flex w-full max-w-2xl flex-col gap-10 px-6 py-12 lg:px-10";

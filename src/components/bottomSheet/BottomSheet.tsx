@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { motion } from "motion/react";
 import {
   sectionUnderline,
+  sheetBackdrop,
   sheetCanvasArea,
   sheetCanvasLayer,
   sheetGrip,
@@ -29,58 +30,62 @@ const BottomSheet: React.FC<BottomSheetProps> = ({
     y,
     isExpanded,
     isSliding,
-    toggle,
+    collapse,
+    handleGripClick,
     onPointerDown,
     onPointerMove,
     onPointerUp,
   } = sheet;
 
   return (
-    <motion.section
-      id="mobile-sheet"
-      ref={ref}
-      aria-label={title}
-      className={cn(
-        sheetRoot,
-        isSliding && "transition-transform duration-300 ease-out",
+    <>
+      {isExpanded && (
+        <div aria-hidden className={sheetBackdrop} onClick={collapse} />
       )}
-      style={{ height: SHEET_EXPANDED, y }}
-    >
-      <div
-        id="mobile-sheet-grip"
-        className={sheetGripBar}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+
+      <motion.section
+        id="mobile-sheet"
+        ref={ref}
+        aria-label={title}
+        className={cn(
+          sheetRoot,
+          isSliding && "transition-transform duration-300 ease-out",
+        )}
+        style={{ height: SHEET_EXPANDED, y }}
       >
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={isExpanded}
-          aria-controls="mobile-sheet"
-          aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
-          className={sheetGrip}
-        >
-          <span aria-hidden className={sheetHandle} />
-
-          <span className={sheetHint}>{SHEET_HINT}</span>
-        </button>
-
         <div
-          id="mobile-sheet-title"
-          className={cn(sheetTitleBlock, "pointer-events-none")}
+          id="mobile-sheet-grip"
+          className={sheetGripBar}
+          onClick={handleGripClick}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
         >
-          <h2 className={sheetTitle}>{title}</h2>
+          <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-controls="mobile-sheet"
+            aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
+            className={sheetGrip}
+          >
+            <span aria-hidden className={sheetHandle} />
 
-          <span aria-hidden className={sectionUnderline} />
+            <span className={sheetHint}>{SHEET_HINT}</span>
+          </button>
+
+          <div id="mobile-sheet-title" className={sheetTitleBlock}>
+            <h2 className={sheetTitle}>{title}</h2>
+
+            <span aria-hidden className={sectionUnderline} />
+          </div>
         </div>
-      </div>
 
-      <div className={sheetCanvasArea} id="mobile-sheet-canvas">
-        <div className={sheetCanvasLayer}>{children}</div>
-      </div>
-    </motion.section>
+        <div className={sheetCanvasArea} id="mobile-sheet-canvas">
+          <div className={sheetCanvasLayer}>{children}</div>
+        </div>
+      </motion.section>
+    </>
   );
 };
 
