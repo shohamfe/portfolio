@@ -6,6 +6,9 @@ export const lightboxOverlay = "fixed inset-0 z-50 grid place-items-center p-6";
 
 export const lightboxBackdrop = "absolute inset-0 bg-black/70 backdrop-blur-md";
 
+export const plainLightboxMedia =
+  "h-auto max-h-full w-auto max-w-full rounded-2xl";
+
 export const lightboxFigure = "relative z-10 h-[85vh] w-[90vw] max-w-5xl";
 
 // absolute (anchored to lightboxOverlay, itself fixed) rather than fixed
