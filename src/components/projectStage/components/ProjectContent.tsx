@@ -3,7 +3,6 @@
 import ImageGalleryModal from "@/components/imageLightbox/ImageGalleryModal";
 import { useImageGallery } from "@/components/imageLightbox/hooks/imageGallery.hooks";
 import type { GalleryItem } from "@/components/imageLightbox/types/imageLightbox.types";
-import { cn } from "@/lib/cn";
 import { useMemo } from "react";
 import ProjectDecisionCard from "./ProjectDecisionCard";
 import ProjectEvidenceCard from "./ProjectEvidenceCard";
@@ -58,7 +57,7 @@ const ProjectContent: React.FC<ProjectStageProps> = ({
       <ProjectHero project={project} detail={detail} />
 
       <div id="project-body-surface" className={bodySurface}>
-        <div className={cn(sectionBleed, "pt-6 lg:pt-8")}>
+        <div className={sectionBleed}>
           <div className={sectionInner}>
             <ProjectGlanceList glance={detail.glance} />
 

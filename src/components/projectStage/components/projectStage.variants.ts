@@ -8,8 +8,14 @@ import { PAGE_SURFACE } from "@/lib/variants";
 export const stageScrollerOverrides = scrollerFullBleed;
 
 /** Covers the page's dot grid from the summary down, and stays solid far enough
- *  right to sit behind its last column. The hero above stays on the dots. */
-export const bodySurface = cn(PAGE_SURFACE, "xl:from-90%");
+ *  right to sit behind its last column. The strip above it fades the dots out
+ *  over the hero's bottom padding, with the same fade to the right. */
+export const bodySurface = cn(
+  PAGE_SURFACE,
+  "relative xl:from-90% 2xl:from-80%",
+  "before:absolute before:inset-x-0 before:bottom-full before:h-12 before:bg-gradient-to-t before:from-surface-page before:to-transparent lg:before:h-20",
+  "before:mask-r-from-80% xl:before:mask-r-from-90% 2xl:before:mask-r-from-80%",
+);
 
 export const sectionBleed = cn("w-full px-5 lg:pr-10", contentInset);
 
@@ -47,7 +53,7 @@ export const calloutTag = "font-code text-accent";
 export const calloutNote =
   "text-[16px] leading-[1.5] text-pretty text-text-muted";
 
-export const heroRoot = "w-full pb-8 lg:pb-10";
+export const heroRoot = "w-full pb-12 lg:pb-20";
 
 export const heroBack =
   "-ml-3 mb-8 lg:mb-10 inline-flex w-fit items-center gap-2 rounded-full px-3 py-2 font-code text-small text-text-muted transition-colors hover:bg-accent/5 hover:text-accent";

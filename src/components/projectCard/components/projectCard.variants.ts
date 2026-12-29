@@ -48,7 +48,7 @@ export const projectCardBodyVariants = cva(
 
 export const projectCardHeaderGroup = "flex w-full flex-col items-start gap-1";
 
-export const projectCardTitleRow = "flex w-full flex-col items-start gap-2";
+export const projectCardTitleRow = "flex w-full flex-col items-start gap-3";
 
 export const projectCardTitle =
   "min-w-0 font-display text-[18px] leading-none font-bold text-text-strong 2xl:text-code";

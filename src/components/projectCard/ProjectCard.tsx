@@ -48,9 +48,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       <div className={cn(projectCardBodyVariants({ layout }))}>
         <div className={projectCardHeaderGroup}>
           <div className={projectCardTitleRow}>
-            <p className={projectCardTitle}>{title}</p>
-
             <ProjectLinks project={project} />
+
+            <p className={projectCardTitle}>{title}</p>
           </div>
 
           <p className={projectCardMeta}>{meta}</p>
