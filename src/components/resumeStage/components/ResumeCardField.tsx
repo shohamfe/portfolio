@@ -5,10 +5,9 @@ import TutorialSpotlight from "@/components/tutorialSpotlight/TutorialSpotlight"
 import {
   RESUME_CARD_PLACEMENTS,
   TUTORIAL_NOTES_STAGE1_CARD_ID,
-  TUTORIAL_NOTES_STAGE_1,
   TUTORIAL_NOTES_STORAGE_KEY,
 } from "@/constants/resume";
-import { RESUME_CARDS } from "@/content/resume";
+import { RESUME_CARDS, TUTORIAL_NOTES_STAGE_1 } from "@/content/resume";
 import { cn } from "@/lib/cn";
 import { useRef, useState } from "react";
 import type { ResumeCardFieldProps } from "../types/resumeStage.types";
