@@ -7,7 +7,7 @@ import { plainLightboxMedia } from "./imageLightbox.variants";
 const PlainLightboxMedia: React.FC<LightboxMediaProps> = ({
   src,
   alt,
-  type,
+  videoSrc,
   className,
   onClickOutside,
 }) => {
@@ -20,10 +20,11 @@ const PlainLightboxMedia: React.FC<LightboxMediaProps> = ({
       className={cn("flex items-center justify-center", className)}
       onClick={handleClick}
     >
-      {type === "video" ? (
+      {videoSrc ? (
         <video
-          key={src}
-          src={src}
+          key={videoSrc}
+          src={videoSrc}
+          poster={src}
           aria-label={alt}
           autoPlay
           loop

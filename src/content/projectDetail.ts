@@ -141,6 +141,7 @@ const PROCUREMENT_DETAIL: ProjectDetail = {
       {
         id: "dashboard",
         caption: "Each widget loads and fails on its own.",
+        image: "/case-study/procurement-system/dashboard.png",
         video: "/case-study/procurement-system/dashboard.mp4",
         placeholder: "[ dashboard - multi-source widgets ]",
       },
