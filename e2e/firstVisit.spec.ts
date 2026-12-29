@@ -36,6 +36,36 @@ for (const path of PAGES_WITH_HINT) {
   });
 }
 
+test("still shows the image when the canvas chunk fails to load", async ({
+  page,
+}) => {
+  await page.goto("/case-study/procurement-planning-system", {
+    waitUntil: "networkidle",
+  });
+  await page.route(/_next\/static\/.*\.js/, (route) => route.abort());
+  await page
+    .getByRole("button", { name: /full size/ })
+    .first()
+    .click();
+
+  await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
+  await expect(page.getByRole("dialog").locator("canvas")).toHaveCount(0);
+});
+
+test("still shows the image without WebGL", async ({ page }) => {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(window, "WebGL2RenderingContext");
+  });
+  await page.goto("/case-study/procurement-planning-system");
+  await page
+    .getByRole("button", { name: /full size/ })
+    .first()
+    .click();
+
+  await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
+  await expect(page.getByRole("dialog").locator("canvas")).toHaveCount(0);
+});
+
 test("opens a case study image in the gallery", async ({ page }) => {
   await page.goto("/case-study/procurement-planning-system");
   await page

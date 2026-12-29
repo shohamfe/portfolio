@@ -12,7 +12,9 @@ import {
 import { cn } from "@/lib/cn";
 import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
+import WebGL from "three/addons/capabilities/WebGL.js";
 import { PiCaretLeft, PiCaretRight, PiX } from "react-icons/pi";
+import PlainLightboxImage from "./components/PlainLightboxImage";
 import {
   lightboxArrow,
   lightboxArrowLeft,
@@ -27,7 +29,12 @@ import type { ImageGalleryModalProps } from "./types/imageLightbox.types";
 
 // Carries three.js, so it only downloads once a gallery is opened.
 const GlassTransitionCanvas = dynamic(
-  () => import("./components/GlassTransitionCanvas"),
+  () =>
+    import("./components/GlassTransitionCanvas")
+      .then((canvasModule) =>
+        WebGL.isWebGL2Available() ? canvasModule.default : PlainLightboxImage,
+      )
+      .catch(() => PlainLightboxImage),
   { ssr: false },
 );
 

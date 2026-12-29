@@ -311,8 +311,8 @@ const OCTSEVEN_DETAIL: ProjectDetail = {
   role: {
     title: "My Role",
     paragraphs: [
-      "Part of a fully volunteer team from almost the very beginning to the end, alongside a rotating cast of other developers, plus product, UX/UI, UX writing, QA and DevOps - some there for the duration, some for a stretch. Nobody on the team had worked together before, and we were spread across time zones and technical backgrounds.",
-      "I built most of what a visitor actually touches: the home page's profile grid and filtering, the create-profile form, the add-story form, and the profile page itself. The team moved to Next.js after I joined, for its SEO benefit on a public memorial site - not my idea, but the base everything I built sat on.",
+      "Part of a fully volunteer team from the very beginning to the end, alongside a rotating cast of other developers, plus product, UX/UI, UX writing, QA and DevOps - some there for the duration, some for a stretch. Nobody on the team had worked together before, and we were spread across time zones and technical backgrounds.",
+      "I built most of what a visitor actually touches: the home page's profile grid and filtering, the create-profile form, the add-story form, and the profile page itself. The site ran on Next.js, chosen for its SEO benefit on a public memorial site.",
     ],
   },
   problem: {
